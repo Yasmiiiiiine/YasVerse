@@ -180,3 +180,8 @@
   if (lang === 'en') applyLang('en');
   refreshTools();
 })();
+
+/* Repli de la photo sans gestionnaire inline (compatible avec la CSP). */
+(function(){var i=document.querySelector(".portrait img"),p=document.querySelector(".placeholder");if(!i||!p)return;
+function f(){i.remove();p.hidden=false}
+if(i.complete&&i.naturalWidth===0)f();else i.addEventListener("error",f,{once:true});})();
