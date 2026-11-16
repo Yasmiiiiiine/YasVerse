@@ -297,8 +297,6 @@ html[data-theme=dark] .menu .bars i{background:#f3e9ef}
 .mini-project-context{flex:none;color:var(--muted);font-size:8px;letter-spacing:.12em}
 .mini-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mini-project{display:block;padding:14px 16px 13px;border:1px solid #f0e5ea;border-radius:10px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
-.mini-project:hover{transform:translateY(-2px);border-color:#e7bdcd;box-shadow:0 10px 24px #502a3d0d}
-.mini-project:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .mini-project-meta{display:flex;justify-content:space-between;color:#a18f9a;font-size:8px;letter-spacing:.11em}
 .mini-project-meta span:first-child{color:var(--rose);font-weight:700}
 .mini-project h4{margin:7px 0 3px;font:600 16px/1.35 var(--serif);color:var(--ink)}

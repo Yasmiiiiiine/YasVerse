@@ -62,7 +62,6 @@
     "SÉCURITÉ WEB": "WEB SECURITY",
     "En-têtes HTTP sécurisés": "Secure HTTP headers",
     "Configuration d’en-têtes HTTP pour renforcer les protections appliquées à la page et à son déploiement.": "HTTP header configuration to strengthen the protections applied to the page and its deployment.",
-    "Voir la branche GitHub ↗": "View GitHub branch ↗",
     "ANALYSE & TESTS": "ANALYSIS & TESTS",
     "Analyse renforcée & correctifs": "Hardened analysis & fixes",
     "Améliorations de l’analyse d’URL, d’e-mails et de mots de passe, avec correction XSS, limitation des requêtes et tests.": "Improvements to URL, email and password analysis, with an XSS fix, request limiting and tests.",
