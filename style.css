@@ -306,5 +306,10 @@ html[data-theme=dark] .mini-projects{background:linear-gradient(135deg,#211a26,#
 html[data-theme=dark] .mini-project{background:#241c29;border-color:#3d303d}
 html[data-theme=dark] .mini-project h4,html[data-theme=dark] .mini-project-heading h3{color:#f1e8ee}
 html[data-theme=dark] .mini-project p,html[data-theme=dark] .mini-project-context,html[data-theme=dark] .mini-project-note{color:#bcafb8}
-@media(max-width:900px){.mini-project-grid{grid-template-columns:repeat(2,minmax(0,1fr)}}
+@media(max-width:900px){.mini-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.mini-projects{margin-top:21px;padding:17px 14px 14px}.mini-project-heading{align-items:flex-start;flex-direction:column;gap:5px}.mini-project-heading h3{font-size:17px}.mini-project-grid{grid-template-columns:1fr;gap:8px}.mini-project{padding:12px 13px}}
+
+/* Mini-projets : titres longs et contexte lisibles sur téléphone */
+.mini-project h4,.mini-project p{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:580px){.mini-project-context{white-space:normal;letter-spacing:.08em;line-height:1.5}.mini-project-meta{gap:8px}.mini-project p{font-size:11px}.mini-project-note{font-size:10px}}
+@media(min-width:581px) and (max-width:900px){.mini-project:last-child{grid-column:1/-1}}
