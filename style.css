@@ -332,3 +332,8 @@ html[data-theme=dark] .mini-project p,html[data-theme=dark] .mini-project-contex
 html[data-theme=dark] .share-box{background:#241b29;border-color:#4a3345;box-shadow:0 24px 60px #000000a0}
 html[data-theme=dark] .share-grid a,html[data-theme=dark] .share-grid button{background:#2e2233;border-color:#4a3345;color:#f1e6ec}
 html[data-theme=dark] .share-link input{background:#1b1420;border-color:#4a3345;color:#d8c9d2}
+
+/* pétales dans la fenêtre de partage */
+.share-box{position:relative;overflow:hidden}
+.share-box>*:not(.share-petals){position:relative;z-index:1}
+.share-petals{inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}

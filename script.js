@@ -209,7 +209,26 @@
       '<div class="share-link"><input type="text" readonly value="' + URL_P + '" aria-label="URL"><button type="button" data-copy>' + t.copy + '</button></div>' +
       '<button type="button" class="share-close" data-close>' + t.close + '</button></div>';
   }
-  function close() { if (ov) { ov.classList.remove('open'); document.removeEventListener('keydown', onKey); qr.focus(); } }
+  /* pétales de sakura qui tombent dans la fenêtre de partage (même effet que l'accueil) */
+  function petals() {
+    var box = ov.querySelector('.share-box');
+    if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var layer = document.createElement('div');
+    layer.className = 'portrait-petals share-petals';
+    layer.setAttribute('aria-hidden', 'true');
+    function r(a, b) { return a + Math.random() * (b - a); }
+    for (var k = 0; k < 14; k++) {
+      var p = document.createElement('span');
+      p.className = 'pp';
+      p.style.cssText = '--x:' + r(2, 96).toFixed(1) + '%;--s:' + r(9, 17).toFixed(1) + 'px;--d:' + r(8, 13).toFixed(1) + 's;' +
+        '--w:' + r(2.4, 4.2).toFixed(1) + 's;--delay:-' + r(0, 13).toFixed(1) + 's;--drift:' + r(-60, 60).toFixed(0) + 'px;--b:' + (Math.random() < .3 ? '1.2px' : '0px');
+      p.appendChild(document.createElement('i'));
+      layer.appendChild(p);
+    }
+    box.insertBefore(layer, box.firstChild);
+    layer.style.setProperty('--fall', box.clientHeight + 'px');
+  }
+  function close() { if (ov) { ov.classList.remove('open'); var pl = ov.querySelector('.share-petals'); if (pl) pl.classList.add('paused'); document.removeEventListener('keydown', onKey); qr.focus(); } }
   function onKey(e) { if (e.key === 'Escape') close(); }
   function open() {
     if (!ov) {
@@ -229,6 +248,7 @@
       });
     }
     build();
+    petals();
     ov.classList.add('open');
     document.addEventListener('keydown', onKey);
     var f = ov.querySelector('a'); if (f) f.focus();
