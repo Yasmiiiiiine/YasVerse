@@ -114,5 +114,6 @@
     if (reduced) { frame(start); } else { raf = requestAnimationFrame(frame); }
   }
 
+  window.yvShader = init; /* réutilisé par la fenêtre de partage */
   document.querySelectorAll('[data-shader]').forEach(init);
 })();

@@ -228,6 +228,22 @@
     box.insertBefore(layer, box.firstChild);
     layer.style.setProperty('--fall', box.clientHeight + 'px');
   }
+  /* fond nuageux animé : le même shader que l'accueil */
+  var cv = null, cvReady = false;
+  function shader() {
+    var box = ov.querySelector('.share-box');
+    var pal = document.documentElement.getAttribute('data-theme') === 'dark' ? 'night' : 'light';
+    if (!box || !window.yvShader || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.className = 'share-shader';
+      cv.setAttribute('aria-hidden', 'true');
+      cv.setAttribute('data-shader', pal);
+    }
+    box.insertBefore(cv, box.firstChild);
+    if (!cvReady) { cvReady = true; window.yvShader(cv); }
+    else if (cv.yvSetPalette) cv.yvSetPalette(pal);
+  }
   function close() { if (ov) { ov.classList.remove('open'); var pl = ov.querySelector('.share-petals'); if (pl) pl.classList.add('paused'); document.removeEventListener('keydown', onKey); qr.focus(); } }
   function onKey(e) { if (e.key === 'Escape') close(); }
   function open() {
@@ -249,6 +265,7 @@
     }
     build();
     petals();
+    shader();
     ov.classList.add('open');
     document.addEventListener('keydown', onKey);
     var f = ov.querySelector('a'); if (f) f.focus();

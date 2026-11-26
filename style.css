@@ -335,5 +335,7 @@ html[data-theme=dark] .share-link input{background:#1b1420;border-color:#4a3345;
 
 /* pétales dans la fenêtre de partage */
 .share-box{position:relative;overflow:hidden}
-.share-box>*:not(.share-petals){position:relative;z-index:1}
+.share-box>*:not(.share-petals):not(.share-shader){position:relative;z-index:1}
 .share-petals{inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
+
+.share-shader{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:.8}
