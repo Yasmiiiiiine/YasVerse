@@ -166,3 +166,73 @@
     new IntersectionObserver(function (en) { layer.classList.toggle('paused', !en[0].isIntersecting); }).observe(area);
   }
 })();
+
+
+/* Partage du profil : un clic sur le QR code ouvre le partage (email, Facebook, Telegram, WhatsApp, X, LinkedIn…) */
+(function () {
+  'use strict';
+  var qr = document.querySelector('.profil-qr');
+  if (!qr) return;
+  var URL_P = 'https://yas-verse.vercel.app/';
+  var T = {
+    fr: { title: 'Partager mon profil', sub: 'Envoie YasVerse à qui tu veux.', text: 'Découvre le portfolio de Rabia Yasmine : YasVerse', mail: 'Email', copy: 'Copier', copied: 'Lien copié ✓', more: 'Plus…', close: 'Fermer' },
+    en: { title: 'Share my profile', sub: 'Send YasVerse to anyone.', text: 'Check out Rabia Yasmine’s portfolio: YasVerse', mail: 'Email', copy: 'Copy', copied: 'Link copied ✓', more: 'More…', close: 'Close' }
+  };
+  var P = {
+    mail: 'M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2 0v.5l8 5.5 8-5.5V5H4zm16 3-8 5.5L4 8v11h16V8z',
+    fb: 'M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.6v3.3h2.8V22h3.1z',
+    tg: 'M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 13.4 2 12c-1-.3-1-1 .2-1.5L20.6 3.4c.9-.3 1.6.2 1.3.9z',
+    wa: 'M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.400 2.5 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.800.9c.3.1.4.2.5.3.1.2.1.700-.1 1.300z',
+    x: 'M17.8 3h3L14.2 10.600 22 21h-6.100l-4.800-6.300L5.600 21h-3l7.100-8.100L2 3h6.200l4.300 5.700L17.800 3zm-1 16.200h1.700L7.300 4.700H5.500l11.300 14.500z',
+    li: 'M4.500 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3V9zm6 0h2.900v1.700c.5-.9 1.700-1.900 3.500-1.900 3.600 0 4.100 2.400 4.100 5.400V21h-3v-5.900c0-1.400 0-3.100-1.900-3.100s-2.200 1.500-2.200 3V21H9V9z',
+    sh: 'M18 16a3 3 0 0 0-2.200 1l-7-3.800a3 3 0 0 0 0-2.400l7-3.800A3 3 0 1 0 15 5c0 .4.100.8.200 1.100l-7 3.800a3 3 0 1 0 0 4.200l7 3.800A3 3 0 1 0 18 16z'
+  };
+  var ov;
+  function L() { return document.documentElement.lang === 'en' ? T.en : T.fr; }
+  function ico(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[k] + '"/></svg>'; }
+  function build() {
+    var t = L(), u = encodeURIComponent(URL_P), x = encodeURIComponent(t.text);
+    var items = [
+      ['mail', t.mail, 'mailto:?subject=' + encodeURIComponent('YasVerse') + '&body=' + x + '%20' + u],
+      ['fb', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+      ['tg', 'Telegram', 'https://t.me/share/url?url=' + u + '&text=' + x],
+      ['wa', 'WhatsApp', 'https://wa.me/?text=' + x + '%20' + u],
+      ['x', 'X', 'https://twitter.com/intent/tweet?text=' + x + '&url=' + u],
+      ['li', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u]
+    ];
+    var grid = items.map(function (i) {
+      return '<a href="' + i[2] + '" target="_blank" rel="noopener noreferrer">' + ico(i[0]) + i[1] + '</a>';
+    }).join('');
+    if (navigator.share) grid += '<button type="button" data-native>' + ico('sh') + t.more + '</button>';
+    ov.innerHTML = '<div class="share-box" role="dialog" aria-modal="true" aria-label="' + t.title + '"><h3>' + t.title + '</h3><p>' + t.sub + '</p>' +
+      '<div class="share-grid">' + grid + '</div>' +
+      '<div class="share-link"><input type="text" readonly value="' + URL_P + '" aria-label="URL"><button type="button" data-copy>' + t.copy + '</button></div>' +
+      '<button type="button" class="share-close" data-close>' + t.close + '</button></div>';
+  }
+  function close() { if (ov) { ov.classList.remove('open'); document.removeEventListener('keydown', onKey); qr.focus(); } }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  function open() {
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.className = 'share-ov';
+      document.body.appendChild(ov);
+      ov.addEventListener('click', function (e) {
+        var el = e.target;
+        if (el === ov || el.closest('[data-close]')) return close();
+        if (el.closest('[data-native]')) {
+          navigator.share({ title: 'YasVerse', text: L().text, url: URL_P }).catch(function () {});
+        } else if (el.closest('[data-copy]')) {
+          var b = el.closest('[data-copy]'), inp = ov.querySelector('input'), done = function () { b.textContent = L().copied; setTimeout(function () { b.textContent = L().copy; }, 1800); };
+          if (navigator.clipboard) navigator.clipboard.writeText(URL_P).then(done, function () { inp.select(); document.execCommand('copy'); done(); });
+          else { inp.select(); document.execCommand('copy'); done(); }
+        }
+      });
+    }
+    build();
+    ov.classList.add('open');
+    document.addEventListener('keydown', onKey);
+    var f = ov.querySelector('a'); if (f) f.focus();
+  }
+  qr.setAttribute('role', 'button');
+  qr.addEventListener('click', function (e) { e.preventDefault(); open(); });
+})();
