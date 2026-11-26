@@ -175,8 +175,8 @@
   if (!qr) return;
   var URL_P = 'https://yas-verse.vercel.app/';
   var T = {
-    fr: { title: 'Partager mon profil', sub: 'Envoie YasVerse à qui tu veux.', text: 'Découvre le portfolio de Rabia Yasmine : YasVerse', mail: 'Email', copy: 'Copier', copied: 'Lien copié ✓', more: 'Plus…', close: 'Fermer' },
-    en: { title: 'Share my profile', sub: 'Send YasVerse to anyone.', text: 'Check out Rabia Yasmine’s portfolio: YasVerse', mail: 'Email', copy: 'Copy', copied: 'Link copied ✓', more: 'More…', close: 'Close' }
+    fr: { title: 'Fais voyager mon univers ✨', sub: 'Un clic pour faire découvrir mon portfolio à tes amis, ta promo ou tes futurs recruteurs 🌸', text: 'Découvre le portfolio de Rabia Yasmine : YasVerse', mail: 'Email', copy: 'Copier', copied: 'Lien copié ✓', more: 'Plus…', close: 'Fermer' },
+    en: { title: 'Spread my universe ✨', sub: 'One click to share my portfolio with your friends, classmates or future recruiters 🌸', text: 'Check out Rabia Yasmine’s portfolio: YasVerse', mail: 'Email', copy: 'Copy', copied: 'Link copied ✓', more: 'More…', close: 'Close' }
   };
   var P = {
     mail: 'M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2 0v.5l8 5.5 8-5.5V5H4zm16 3-8 5.5L4 8v11h16V8z',
