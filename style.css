@@ -89,7 +89,7 @@ h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 
 /* accessibilité : mouvement réduit */
 @media(prefers-reduced-motion:reduce){
-  .hero>div:first-child>*,.portrait-area,
+  .hero>div:first-child>*,.portrait-area{opacity:1!important;animation:none!important;translate:0 0!important}
   .portrait,.orbit,.badge-top,.badge-bottom,.spark{animation:none!important}
   .scroll-progress{display:none}
 }
@@ -188,7 +188,6 @@ html[data-theme=dark] .btn{background-color:#c9638a;color:#fff}
 html[data-theme=dark] .portrait{background:linear-gradient(145deg,#3a2636,#2b1f2b 55%,#2a2233);box-shadow:0 24px 70px #00000066}
 html[data-theme=dark] .portrait:after{border-color:#ffffff44}
 html[data-theme=dark] .orbit{border-color:#4b3547}
-html[data-theme=dark] 
 html[data-theme=dark] .badge{background:#261d2b;border-color:var(--line);color:#d8c9d2;box-shadow:0 10px 30px #00000055}
 html[data-theme=dark] .quote>div{color:#6d3f57}
 html[data-theme=dark] .quote p,html[data-theme=dark] .university>p:last-of-type{color:#bcafb8}
