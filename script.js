@@ -212,7 +212,7 @@
   /* pétales de sakura qui tombent dans la fenêtre de partage (même effet que l'accueil) */
   function petals() {
     var box = ov.querySelector('.share-box');
-    if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!box) return;
     var layer = document.createElement('div');
     layer.className = 'portrait-petals share-petals';
     layer.setAttribute('aria-hidden', 'true');
@@ -220,7 +220,7 @@
     for (var k = 0; k < 14; k++) {
       var p = document.createElement('span');
       p.className = 'pp';
-      p.style.cssText = '--x:' + r(2, 96).toFixed(1) + '%;--s:' + r(9, 17).toFixed(1) + 'px;--d:' + r(8, 13).toFixed(1) + 's;' +
+      p.style.cssText = '--x:' + r(2, 96).toFixed(1) + '%;--sy:' + r(4, 92).toFixed(0) + '%;--s:' + r(9, 17).toFixed(1) + 'px;--d:' + r(8, 13).toFixed(1) + 's;' +
         '--w:' + r(2.4, 4.2).toFixed(1) + 's;--delay:-' + r(0, 13).toFixed(1) + 's;--drift:' + r(-60, 60).toFixed(0) + 'px;--b:' + (Math.random() < .3 ? '1.2px' : '0px');
       p.appendChild(document.createElement('i'));
       layer.appendChild(p);
@@ -233,7 +233,7 @@
   function shader() {
     var box = ov.querySelector('.share-box');
     var pal = document.documentElement.getAttribute('data-theme') === 'dark' ? 'night' : 'light';
-    if (!box || !window.yvShader || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!box || !window.yvShader) return;
     if (!cv) {
       cv = document.createElement('canvas');
       cv.className = 'share-shader';

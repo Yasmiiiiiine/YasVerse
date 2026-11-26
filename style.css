@@ -338,4 +338,19 @@ html[data-theme=dark] .share-link input{background:#1b1420;border-color:#4a3345;
 .share-box>*:not(.share-petals):not(.share-shader){position:relative;z-index:1}
 .share-petals{inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
 
-.share-shader{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:.8}
+.share-shader{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:1}
+
+/* nuages de secours (si WebGL est indisponible) + pétales fixes en mouvement réduit */
+.share-box{background:
+  radial-gradient(ellipse 60% 45% at 18% 12%,#f9d6e4cc,#f9d6e400 70%),
+  radial-gradient(ellipse 55% 40% at 88% 30%,#eadcf5b3,#eadcf500 70%),
+  radial-gradient(ellipse 70% 45% at 40% 100%,#f7c5d8b3,#f7c5d800 72%),#fffdfc}
+html[data-theme=dark] .share-box{background:
+  radial-gradient(ellipse 60% 45% at 18% 12%,#5a3a5acc,#5a3a5a00 70%),
+  radial-gradient(ellipse 55% 40% at 88% 30%,#40305acc,#40305a00 70%),
+  radial-gradient(ellipse 70% 45% at 40% 100%,#6a3a58b3,#6a3a5800 72%),#241b29}
+@media(prefers-reduced-motion:reduce){
+  .share-petals{display:block}
+  .share-petals .pp{top:var(--sy);opacity:.85;animation:none}
+  .share-petals .pp i{animation:none;transform:rotate(35deg)}
+}
