@@ -16,7 +16,7 @@
     "Le numérique": "Technology", "avec": "with", "curiosité": "curiosity", "et intention.": "and intention.",
     "Bienvenue dans mon univers. Je suis Rabia Yasmine, étudiante en troisième année d’informatique, passionnée par la programmation, la cybersécurité et les idées qui prennent forme.": "Welcome to my universe. I’m Rabia Yasmine, a third-year computer science student passionate about programming, cybersecurity and ideas taking shape.",
     "Découvrir mes projets": "Discover my projects", "Explorer mon profil ↓": "Explore my profile ↓",
-    "Mon profil": "My profile", "Scannez pour": "Scan to", "partager": "share",
+    "Mon profil": "My profile", "Cliquez pour": "Click to", "partager": "share",
     "— Apprendre · construire · partager": "— Learn · build · share",
     "Ajoutez votre photo": "Add your photo",
     "Informatique & technologies": "Computer science & technology",
