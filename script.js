@@ -133,8 +133,8 @@
     var card = profil.querySelector('.profil-qr'), branch = profil.querySelector('.profil-branch');
     actor(profil, function (look, t, m) {
       var bob = Math.sin(t * 1.6) * 4 * m;
-      card.style.transform = 'translate3d(' + (look.x * 6).toFixed(2) + 'px,' + (bob + look.y * 4).toFixed(2) + 'px,0) ' +
-        'rotateY(' + (look.x * 14).toFixed(2) + 'deg) rotateX(' + (-look.y * 10).toFixed(2) + 'deg) rotateZ(' + (Math.sin(t * 1.1) * 0.8 * m - look.x * 1.2).toFixed(2) + 'deg)';
+      card.style.transform = 'perspective(800px) translate3d(' + (look.x * 6).toFixed(2) + 'px,' + (bob + look.y * 4).toFixed(2) + 'px,0) ' +
+        'rotateY(calc(' + (look.x * 14).toFixed(2) + 'deg + var(--try, 0deg))) rotateX(calc(' + (-look.y * 10).toFixed(2) + 'deg + var(--trx, 0deg))) rotateZ(' + (Math.sin(t * 1.1) * 0.8 * m - look.x * 1.2).toFixed(2) + 'deg)';
       if (branch) branch.style.translate = (look.x * -9).toFixed(2) + 'px ' + (bob * 0.6 + look.y * -5).toFixed(2) + 'px';
     });
   }
@@ -175,8 +175,8 @@
   if (!qr) return;
   var URL_P = 'https://yas-verse.vercel.app/';
   var T = {
-    fr: { title: 'Partager mon portfolio', sub: 'Choisissez où envoyer ce lien.', text: 'Découvre le portfolio de Rabia Yasmine : YasVerse', mail: 'Email', copy: 'Copier', copied: 'Lien copié ✓', more: 'Plus…', close: 'Fermer' },
-    en: { title: 'Share my portfolio', sub: 'Choose where to send this link.', text: 'Check out Rabia Yasmine’s portfolio: YasVerse', mail: 'Email', copy: 'Copy', copied: 'Link copied ✓', more: 'More…', close: 'Close' }
+    fr: { title: 'Partager mon portfolio', sub: 'Choisissez où envoyer ce lien.', text: 'Découvre le portfolio de Rabia Yasmine : YasVerse', mail: 'Email', copy: 'Copier', sending: 'Envoi', shared: 'Partagé ✓', morph: 'Changer la forme', name: 'Rabia Yasmine', copied: 'Lien copié ✓', more: 'Plus…', close: 'Fermer' },
+    en: { title: 'Share my portfolio', sub: 'Choose where to send this link.', text: 'Check out Rabia Yasmine’s portfolio: YasVerse', mail: 'Email', copy: 'Copy', sending: 'Sending', shared: 'Shared ✓', morph: 'Change shape', name: 'Rabia Yasmine', copied: 'Link copied ✓', more: 'More…', close: 'Close' }
   };
   var P = {
     mail: 'M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2 0v.5l8 5.5 8-5.5V5H4zm16 3-8 5.5L4 8v11h16V8z',
@@ -204,9 +204,15 @@
       return '<a href="' + i[2] + '" target="_blank" rel="noopener noreferrer">' + ico(i[0]) + i[1] + '</a>';
     }).join('');
     if (navigator.share) grid += '<button type="button" data-native>' + ico('sh') + t.more + '</button>';
-    ov.innerHTML = '<div class="share-box" role="dialog" aria-modal="true" aria-label="' + t.title + '"><h3>' + t.title + '</h3><p>' + t.sub + '</p>' +
+    /* aperçu du profil : skeleton (chargement) puis contenu, avec avatar « morph » */
+    var prof = '<div class="share-prof is-loading">' +
+      '<div class="sk" aria-hidden="true"><i class="sk-b sk-av"></i><span class="sk-l"><i class="sk-b"></i><i class="sk-b"></i></span></div>' +
+      '<div class="real"><button type="button" class="morph" data-morph data-s="0" aria-label="' + t.morph + '" title="' + t.morph + '"><span class="morph-shape"><span class="morph-img"></span></span></button>' +
+      '<span class="share-prof-t"><b>' + t.name + '</b><small>yas-verse.vercel.app</small></span></div></div>';
+    clearInterval(upTimer);
+    ov.innerHTML = '<div class="share-box" role="dialog" aria-modal="true" aria-label="' + t.title + '"><h3>' + t.title + '</h3><p>' + t.sub + '</p>' + prof +
       '<div class="share-grid">' + grid + '</div>' +
-      '<div class="share-link"><input type="text" readonly value="' + URL_P + '" aria-label="URL"><button type="button" data-copy>' + t.copy + '</button></div>' +
+      '<div class="share-link"><input type="text" readonly value="' + URL_P + '" aria-label="URL"><button type="button" data-copy data-up><span class="up-fill"></span><span class="up-lbl">' + t.copy + '</span></button></div>' +
       '<button type="button" class="share-close" data-close>' + t.close + '</button></div>';
   }
   /* pétales de sakura qui tombent dans la fenêtre de partage (même effet que l'accueil) */
@@ -244,6 +250,29 @@
     if (!cvReady) { cvReady = true; window.yvShader(cv); }
     else if (cv.yvSetPalette) cv.yvSetPalette(pal);
   }
+  /* effet Upload : le bouton se remplit en barre de progression puis confirme (copie ou partage terminé) */
+  var upTimer = 0, skTimer = 0;
+  function upload(kind) {
+    var b = ov.querySelector('[data-up]');
+    if (!b || b.getAttribute('data-busy')) return;
+    var t = L(), fill = b.querySelector('.up-fill'), lbl = b.querySelector('.up-lbl'), p = 0;
+    b.setAttribute('data-busy', '1');
+    fill.style.width = '0%'; lbl.textContent = t.sending + ' 0%';
+    upTimer = setInterval(function () {
+      p += 10;
+      fill.style.width = p + '%';
+      lbl.textContent = t.sending + ' ' + p + '%';
+      if (p >= 100) {
+        clearInterval(upTimer);
+        lbl.textContent = kind === 'copy' ? t.copied : t.shared;
+        b.classList.add('done');
+        setTimeout(function () {
+          fill.style.width = '0%'; lbl.textContent = t.copy;
+          b.classList.remove('done'); b.removeAttribute('data-busy');
+        }, 1500);
+      }
+    }, 110);
+  }
   function close() { if (ov) { ov.classList.remove('open'); var pl = ov.querySelector('.share-petals'); if (pl) pl.classList.add('paused'); document.removeEventListener('keydown', onKey); qr.focus(); } }
   function onKey(e) { if (e.key === 'Escape') close(); }
   function open() {
@@ -254,22 +283,135 @@
       ov.addEventListener('click', function (e) {
         var el = e.target;
         if (el === ov || el.closest('[data-close]')) return close();
+        var mo = el.closest('[data-morph]');
+        if (mo) { mo.setAttribute('data-s', String((+mo.getAttribute('data-s') + 1) % 3)); return; }
         if (el.closest('[data-native]')) {
-          navigator.share({ title: 'YasVerse', text: L().text, url: URL_P }).catch(function () {});
+          navigator.share({ title: 'YasVerse', text: L().text, url: URL_P }).then(function () { upload('share'); }, function () {});
         } else if (el.closest('[data-copy]')) {
-          var b = el.closest('[data-copy]'), inp = ov.querySelector('input'), done = function () { b.textContent = L().copied; setTimeout(function () { b.textContent = L().copy; }, 1800); };
+          var inp = ov.querySelector('input'), done = function () { upload('copy'); };
           if (navigator.clipboard) navigator.clipboard.writeText(URL_P).then(done, function () { inp.select(); document.execCommand('copy'); done(); });
           else { inp.select(); document.execCommand('copy'); done(); }
+        } else if (el.closest('.share-grid a')) {
+          upload('share');
         }
       });
     }
     build();
     petals();
     shader();
+    clearTimeout(skTimer);
+    skTimer = setTimeout(function () { var pf = ov.querySelector('.share-prof'); if (pf) pf.classList.remove('is-loading'); }, 850);
     ov.classList.add('open');
     document.addEventListener('keydown', onKey);
     var f = ov.querySelector('a'); if (f) f.focus();
   }
   qr.setAttribute('role', 'button');
   qr.addEventListener('click', function (e) { e.preventDefault(); open(); });
+})();
+
+
+/* QR code : Tilt Card (la carte s'incline avec le pointeur + reflet) et Breath Rings (anneaux qui respirent) */
+(function () {
+  'use strict';
+  var qr = document.querySelector('.profil-qr');
+  if (!qr || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var rings = document.createElement('span');
+  rings.className = 'qr-breath';
+  rings.setAttribute('aria-hidden', 'true');
+  for (var k = 0; k < 4; k++) {
+    var ring = document.createElement('i');
+    ring.style.setProperty('--i', k);
+    rings.appendChild(ring);
+  }
+  qr.insertBefore(rings, qr.firstChild);
+
+  /* cible (inclinaison + position du reflet) et valeur lissée, appliquées via variables CSS */
+  var tgt = { rx: 0, ry: 0 }, cur = { rx: 0, ry: 0 }, raf = 0;
+  function loop() {
+    cur.rx += (tgt.rx - cur.rx) * 0.22;
+    cur.ry += (tgt.ry - cur.ry) * 0.22;
+    qr.style.setProperty('--trx', cur.rx.toFixed(2) + 'deg');
+    qr.style.setProperty('--try', cur.ry.toFixed(2) + 'deg');
+    if (Math.abs(tgt.rx - cur.rx) + Math.abs(tgt.ry - cur.ry) > 0.02) raf = requestAnimationFrame(loop);
+    else raf = 0;
+  }
+  function go() { if (!raf) raf = requestAnimationFrame(loop); }
+  qr.addEventListener('pointermove', function (e) {
+    var r = qr.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    qr.classList.add('tilting');
+    tgt.rx = (0.5 - py) * 24; tgt.ry = (px - 0.5) * 24;
+    qr.style.setProperty('--gx', (px * 100).toFixed(0) + '%');
+    qr.style.setProperty('--gy', (py * 100).toFixed(0) + '%');
+    go();
+  });
+  function reset() { qr.classList.remove('tilting'); tgt.rx = 0; tgt.ry = 0; go(); }
+  qr.addEventListener('pointerleave', reset);
+  qr.addEventListener('pointercancel', reset);
+  qr.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') reset(); });
+})();
+
+/* Pull Cord : un cordon à tirer vers le bas active / désactive les pétales de sakura */
+(function () {
+  'use strict';
+  var header = document.querySelector('header');
+  if (!header || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var KEY = 'yv-petals', root = document.documentElement;
+  function load() { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } }
+  function save(v) { try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} }
+  var on = load();
+
+  var cord = document.createElement('div');
+  cord.className = 'pullcord';
+  cord.setAttribute('role', 'switch');
+  cord.setAttribute('tabindex', '0');
+  cord.innerHTML = '<span class="pc-line"></span><span class="pc-knob"></span>';
+  header.appendChild(cord);
+  var line = cord.querySelector('.pc-line'), knob = cord.querySelector('.pc-knob');
+
+  function labels() {
+    var en = root.lang === 'en';
+    var txt = en ? 'Sakura petals: pull the cord to turn ' + (on ? 'off' : 'on')
+                 : 'Pétales de sakura : tirez le cordon pour ' + (on ? 'désactiver' : 'activer');
+    cord.setAttribute('aria-label', txt);
+    cord.title = txt;
+  }
+  function render() {
+    cord.setAttribute('aria-checked', String(on));
+    root.classList.toggle('no-petals', !on);
+    labels();
+  }
+  function toggle() { on = !on; save(on); render(); }
+
+  var startY = null, pull = 0;
+  function setPull(y) { pull = y; cord.style.setProperty('--pull', y + 'px'); }
+  knob.addEventListener('pointerdown', function (e) {
+    knob.setPointerCapture(e.pointerId);
+    startY = e.clientY;
+    cord.classList.add('pulling');
+  });
+  knob.addEventListener('pointermove', function (e) {
+    if (startY !== null) setPull(Math.min(36, Math.max(0, e.clientY - startY)));
+  });
+  function release(cancel) {
+    if (startY === null) return;
+    var tap = pull < 4;                     /* simple clic ou toucher : on bascule aussi */
+    if (!cancel && (pull > 18 || tap)) toggle();
+    cord.classList.remove('pulling');
+    setPull(0);
+    startY = null;
+  }
+  knob.addEventListener('pointerup', function () { release(false); });
+  knob.addEventListener('pointercancel', function () { release(true); });
+  cord.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setPull(30);
+      toggle();
+      setTimeout(function () { setPull(0); }, 160);
+    }
+  });
+  new MutationObserver(labels).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  render();
 })();

@@ -354,3 +354,70 @@ html[data-theme=dark] .share-box{background:
   .share-petals .pp{top:var(--sy);opacity:.85;animation:none}
   .share-petals .pp i{animation:none;transform:rotate(35deg)}
 }
+
+
+/* ===== Theme Switch : interrupteur soleil / lune animé ===== */
+.tool[data-theme-toggle]{position:relative;width:64px;min-width:64px;height:32px;padding:0;border:1px solid #ecc9d8;border-radius:999px;overflow:hidden;opacity:1;background:linear-gradient(135deg,#fbd0e1,#fff1f7);transition:background .3s ease,border-color .3s ease}
+.tool[data-theme-toggle]:hover{opacity:1;transform:none;background:linear-gradient(135deg,#fbd0e1,#fff1f7);color:inherit}
+.tool[data-theme-toggle] svg{display:none!important}
+.tool[data-theme-toggle]::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 70% 64%,#fff 0 3px,#fff0 3.5px),radial-gradient(circle at 79% 52%,#fff 0 4.4px,#fff0 4.9px),radial-gradient(circle at 88% 65%,#fff 0 3px,#fff0 3.5px),radial-gradient(ellipse at 79% 74%,#fff 0 9px,#fff0 9.5px)}
+.tool[data-theme-toggle]::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 32%,#fff3b0,#facc15 72%);box-shadow:0 0 10px #facc1599;transform:translateX(0) rotate(0deg);transition:transform .34s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s}
+html[data-theme=dark] .tool[data-theme-toggle],html[data-theme=dark] .tool[data-theme-toggle]:hover{background:linear-gradient(135deg,#171229,#3a2a57);border-color:#4a3345}
+html[data-theme=dark] .tool[data-theme-toggle]::before{background:
+  radial-gradient(circle at 16% 30%,#fff 0 1px,#fff0 1.7px),radial-gradient(circle at 34% 70%,#fff 0 1.2px,#fff0 1.8px),radial-gradient(circle at 26% 46%,#ffffffcc 0 .8px,#fff0 1.4px),radial-gradient(circle at 48% 26%,#fff 0 .9px,#fff0 1.5px),radial-gradient(circle at 44% 58%,#ffffffb3 0 .7px,#fff0 1.3px)}
+html[data-theme=dark] .tool[data-theme-toggle]::after{transform:translateX(32px) rotate(360deg);background:radial-gradient(circle at 30% 38%,#b8c2d4 0 3px,#0000 3.6px),radial-gradient(circle at 62% 68%,#b8c2d4 0 2.4px,#0000 3px),radial-gradient(circle at 68% 30%,#f4f7fb,#d3dbe8 78%);box-shadow:0 0 10px #e2e8f088}
+@media(prefers-reduced-motion:reduce){.tool[data-theme-toggle]::after{transition:none}}
+
+/* ===== QR code : Tilt Card + Breath Rings ===== */
+.profil-qr{--gx:50%;--gy:50%;overflow:hidden}
+.profil-qr>img,.profil-qr>.profil-text{position:relative;z-index:1}
+.profil-qr::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx) var(--gy),#ffffffd9 0,#ffffff00 46%),radial-gradient(circle at var(--gx) var(--gy),#fff0 0,#e9a3bd55 100%)}
+.profil-qr.tilting::after{opacity:1}
+html[data-theme=dark] .profil-qr::after{background:radial-gradient(circle at var(--gx) var(--gy),#ffffff3d 0,#ffffff00 55%)}
+.qr-breath{position:absolute;left:50px;top:50%;width:0;height:0;pointer-events:none;z-index:0}
+.qr-breath i{position:absolute;left:0;top:0;width:calc(96px + var(--i) * 22px);height:calc(96px + var(--i) * 22px);margin:calc(-48px - var(--i) * 11px) 0 0 calc(-48px - var(--i) * 11px);border:1.5px solid var(--rose);border-radius:50%;opacity:.2;animation:breathScale 4.2s ease-in-out infinite;animation-delay:calc(var(--i) * .28s)}
+@keyframes breathScale{0%,100%{transform:scale(.55);opacity:.14}50%{transform:scale(1.05);opacity:.55}}
+
+/* ===== Fenêtre de partage : aperçu du profil (Skeleton + Morph) et bouton Upload ===== */
+.share-box{max-height:calc(100dvh - 36px);overflow-y:auto}
+.share-prof{display:grid;margin:0 0 14px;padding:10px 12px;text-align:left;background:var(--pale);border:1px solid #f1d6e0;border-radius:14px}
+.share-prof>*{grid-area:1/1;display:flex;align-items:center;gap:12px;min-width:0;transition:opacity .35s ease}
+.share-prof .sk{opacity:0;pointer-events:none}
+.share-prof.is-loading .sk{opacity:1}
+.share-prof.is-loading .real{opacity:0;pointer-events:none}
+.sk-b{display:block;background:linear-gradient(90deg,#f3d7e2 25%,#fdf0f5 50%,#f3d7e2 75%);background-size:200% 100%;animation:skeletonMove 1.4s ease-in-out infinite}
+@keyframes skeletonMove{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-av{width:52px;height:52px;margin:1px 14px 1px 14px;border-radius:50%;flex-shrink:0}
+.sk-l{flex:1;display:flex;flex-direction:column;gap:8px}
+.sk-l .sk-b{border-radius:4px}
+.sk-l .sk-b:nth-child(1){width:70%;height:11px}
+.sk-l .sk-b:nth-child(2){width:46%;height:8px}
+.share-prof-t b{display:block;font:600 14px var(--sans);color:var(--ink)}
+.share-prof-t small{display:block;margin-top:2px;font:12px var(--sans);color:var(--muted)}
+.morph{width:80px;height:54px;flex-shrink:0;display:grid;place-items:center;padding:0;background:none;border:0;cursor:pointer}
+.morph-shape{display:block;overflow:hidden;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px #c96388,0 0 16px #c9638866;transform:rotate(0deg);transition:all .42s cubic-bezier(.34,1.56,.64,1)}
+.morph-img{display:block;width:100%;height:100%;background:url(CV33-1200.jpg) center 16%/cover;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.morph[data-s="1"] .morph-shape{width:80px;height:34px;border-radius:999px;box-shadow:0 0 0 2px #9f8bd8,0 0 16px #9f8bd866}
+.morph[data-s="2"] .morph-shape{width:46px;height:46px;border-radius:14px;transform:rotate(45deg);box-shadow:0 0 0 2px #e8869f,0 0 16px #e8869f66}
+.morph[data-s="2"] .morph-img{transform:rotate(-45deg) scale(1.5)}
+.share-link button[data-up]{position:relative;overflow:hidden;min-width:108px}
+.share-link button[data-busy]{background:#9a4163}
+.up-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--rose);transition:width .1s linear}
+.up-lbl{position:relative;z-index:1}
+html[data-theme=dark] .share-prof{border-color:#4a3345}
+html[data-theme=dark] .sk-b{background:linear-gradient(90deg,#2e2233 25%,#45324c 50%,#2e2233 75%);background-size:200% 100%}
+@media(prefers-reduced-motion:reduce){.sk-b{animation:none}.qr-breath{display:none}}
+
+/* ===== Pull Cord : cordon pour activer / désactiver les pétales ===== */
+.pullcord{position:absolute;top:100%;right:max(24px,calc((100vw - 1100px)/2 + 12px));z-index:4;display:flex;flex-direction:column;align-items:center;-webkit-user-select:none;user-select:none;outline:none}
+.pc-line{display:block;width:2px;height:calc(var(--pc-base,30px) + var(--pull,0px));border-radius:2px;background:linear-gradient(#e2bccb,#c98aa3);transition:height .32s cubic-bezier(.34,1.56,.64,1)}
+.pullcord.pulling .pc-line{transition:none}
+.pc-knob{display:block;width:22px;height:22px;border-radius:50%;cursor:grab;touch-action:none;background:#dccfd6;box-shadow:0 2px 6px #00000022;transition:background .25s,box-shadow .25s}
+.pc-knob:active{cursor:grabbing}
+.pullcord[aria-checked=true] .pc-knob{background:radial-gradient(circle at 35% 30%,#ffe6ef,#f48fb1 72%);box-shadow:0 0 18px #f48fb1cc}
+.pullcord:focus-visible .pc-knob{outline:2px solid var(--rose);outline-offset:3px}
+html[data-theme=dark] .pc-knob{background:#4a3a50}
+html[data-theme=dark] .pullcord[aria-checked=true] .pc-knob{background:radial-gradient(circle at 35% 30%,#ffd6e6,#e0789d 72%)}
+html.no-petals .portrait-petals{display:none!important}
+@media(max-width:780px){.pullcord{right:76px;--pc-base:12px}}
