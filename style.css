@@ -421,3 +421,37 @@ html[data-theme=dark] .pc-knob{background:#4a3a50}
 html[data-theme=dark] .pullcord[aria-checked=true] .pc-knob{background:radial-gradient(circle at 35% 30%,#ffd6e6,#e0789d 72%)}
 html.no-petals .portrait-petals{display:none!important}
 @media(max-width:780px){.pullcord{right:76px;--pc-base:12px}}
+
+/* Mini-projets : petits dessins animés */
+.mini-art{--mp-s:#d9a0b6;--mp-f:#fff;--mp-t:#a6486c;--mp-hi:#f8d5e2;--mp-ok:#5fae80;height:84px;margin:0 0 11px;border-radius:8px;background:linear-gradient(135deg,#fdf1f5,#faeaf0);display:grid;place-items:center;overflow:hidden}
+.mini-art svg{width:100%;height:100%;display:block}
+html[data-theme=dark] .mini-art{--mp-s:#8a6479;--mp-f:#2f2434;--mp-t:#eab9cd;--mp-hi:#5d3550;background:linear-gradient(135deg,#2a2030,#221a28)}
+.mp-line{fill:none;stroke:var(--mp-s);stroke-width:1.4;stroke-linecap:round}
+.mp-dash{stroke-dasharray:3 3}
+.mp-node{fill:var(--mp-f);stroke:var(--mp-s);stroke-width:1.2}
+.mp-text{fill:var(--mp-t);font:600 8px var(--sans);text-anchor:middle;pointer-events:none}
+/* 01 : recherche dans l'arbre B+ */
+.mp-b1,.mp-b2,.mp-b3{animation:mpBranch 6s infinite}
+.mp-leaf{animation:mpLeaf 6s infinite}
+.mp-b1,.mp-l1{animation-delay:0s}.mp-b2,.mp-l2{animation-delay:2s}.mp-b3,.mp-l3{animation-delay:4s}
+@keyframes mpBranch{0%,4%{stroke:var(--mp-s);stroke-width:1.4}8%,28%{stroke:#c96388;stroke-width:2.6}34%,100%{stroke:var(--mp-s);stroke-width:1.4}}
+@keyframes mpLeaf{0%,12%{fill:var(--mp-f)}18%,30%{fill:var(--mp-hi);stroke:#c96388}36%,100%{fill:var(--mp-f)}}
+/* 02 : deux guichets, un seul verrou */
+.mp-seat{fill:var(--mp-f);stroke:var(--mp-s);stroke-width:1.2}
+.mp-occ{fill:var(--mp-hi)}
+.mp-sa{animation:mpSeat 6s 3.7s infinite}.mp-sb{animation:mpSeat 6s .7s infinite}
+.mp-lock{animation:mpLock 3s 1.8s infinite}
+.mp-tok{fill:#c96388;opacity:0}
+.mp-ta{animation:mpTokA 6s infinite}.mp-tb{animation:mpTokB 6s 3s infinite}
+@keyframes mpTokA{0%{opacity:0;transform:translate(0,0)}8%{opacity:1}30%,40%{transform:translate(72px,20px)}62%{opacity:1;transform:translate(150px,20px)}68%,100%{opacity:0;transform:translate(150px,20px)}}
+@keyframes mpTokB{0%{opacity:0;transform:translate(0,0)}8%{opacity:1}30%,40%{transform:translate(72px,-20px)}62%{opacity:1;transform:translate(150px,-20px)}68%,100%{opacity:0;transform:translate(150px,-20px)}}
+@keyframes mpLock{0%,20%{stroke:#c96388;stroke-width:2.4}30%,100%{stroke:var(--mp-s);stroke-width:1.2}}
+@keyframes mpSeat{0%,25%{fill:var(--mp-hi);stroke:#c96388}35%,100%{fill:var(--mp-f);stroke:var(--mp-s)}}
+/* 03 : bouclier qui analyse */
+.mp-check{fill:none;stroke:var(--mp-ok);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;animation:mpCheck 4s infinite}
+.mp-scan{fill:#c96388;opacity:.28;animation:mpScan 4s infinite}
+.mp-chip{animation:mpFloat 3s ease-in-out infinite alternate}.mp-c2{animation-delay:-1s}.mp-c3{animation-delay:-2s}
+@keyframes mpCheck{0%,35%{stroke-dashoffset:50}60%,100%{stroke-dashoffset:0}}
+@keyframes mpScan{0%{transform:translateY(0)}60%,100%{transform:translateY(70px)}}
+@keyframes mpFloat{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.mini-art *{animation:none!important}}
