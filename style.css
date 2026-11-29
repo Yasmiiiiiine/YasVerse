@@ -471,3 +471,11 @@ html[data-theme=dark] .mini-art{--mp-s:#8a6479;--mp-f:#2f2434;--mp-t:#eab9cd;--m
 
 /* Date de réalisation */
 .date-realisation{font-size:10px;color:#a68896;letter-spacing:.04em;margin-top:2px}
+
+/* Symbole vectoriel arbre de sakura */
+.sakura-ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.badge-top .sakura-ico{color:var(--rose);margin-left:3px}
+.p-crest .sakura-ico{width:14px;height:14px;vertical-align:0}
+.practice>span .sakura-ico{width:18px;height:18px;vertical-align:0}
+.mark .sakura-ico{width:20px;height:20px;vertical-align:0}
+.core .sakura-ico{width:26px;height:26px;vertical-align:0}

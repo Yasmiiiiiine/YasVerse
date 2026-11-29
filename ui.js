@@ -20,7 +20,7 @@
     "— Apprendre · construire · partager": "— Learn · build · share",
     "Ajoutez votre photo": "Add your photo",
     "Informatique & technologies": "Computer science & technology",
-    "Curieuse par nature 🌸": "Curious by nature 🌸", "● Ouverte aux opportunités": "● Open to opportunities",
+    "Curieuse par nature": "Curious by nature", "● Ouverte aux opportunités": "● Open to opportunities",
     "↓ DÉFILEZ POUR EXPLORER": "↓ SCROLL TO EXPLORE",
     "01 — QUI SUIS-JE ?": "01 — WHO AM I?", "Un profil": "A profile", "en mouvement.": "in motion.",
     "J’aime comprendre comment les choses fonctionnent — puis imaginer comment les rendre meilleures.": "I love understanding how things work — then imagining how to make them better.",
