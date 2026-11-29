@@ -16,25 +16,30 @@
       'void main(){',
       ' vec2 uv=gl_FragCoord.xy/u_res;',
       ' vec2 p=uv*vec2(u_res.x/u_res.y,1.);',
-      ' float t=u_t*.07;',
+      ' float t=u_t*.08;',
       ' vec2 q=p+t;',
-      ' vec2 w=vec2(fbm(q*1.25+t),fbm(q*1.25-t));',
-      ' q+=.68*w;',
-      ' q+=.28*vec2(fbm(q*1.8-t*.6),fbm(q*1.8+t*.6));',
-      ' q=mix(q,q+(u_m-.5)*.65,.42);',
+      ' vec2 w=vec2(fbm(q*1.2+t),fbm(q*1.2-t));',
+      ' q+=1.15*w;',
+      ' q+=.55*vec2(fbm(q*1.65-t*.7),fbm(q*1.65+t*.7));',
+      ' q=mix(q,q+(u_m-.5)*.75,.45);',
+      ' float f1=fbm(q*1.35);',
+      ' float f2=fbm(q*1.1+3.7);',
+      ' float f3=fbm(q*.95+7.1);',
       ' vec3 col=' + base + ';',
-      ' col=mix(col,' + c1 + ',smoothstep(.28,.76,fbm(q*1.45))*.52);',
-      ' col=mix(col,' + c2 + ',smoothstep(.34,.82,fbm(q*1.15+3.7))*.58);',
-      ' col=mix(col,' + c3 + ',smoothstep(.44,.88,fbm(q*.90+7.1))*.42);',
+      ' col=mix(col,' + c2 + ',smoothstep(.30,.62,f2)*.82);',
+      ' col=mix(col,' + c1 + ',smoothstep(.38,.66,f1)*.72);',
+      ' col=mix(col,' + c3 + ',smoothstep(.42,.72,f3)*.58);',
+      ' float fold=1.-abs(f1*2.-1.);',
+      ' col=mix(col,' + c1 + ',pow(fold,3.)*.35);',
       ' gl_FragColor=vec4(col,1.);',
       '}'
     ].join('\n');
   }
 
   var PALETTES = {
-    light: frag('vec3(.992,.972,.978)', 'vec3(.788,.388,.533)', 'vec3(.949,.773,.839)', 'vec3(.871,.784,.929)'),
-    dark: frag('vec3(.196,.145,.188)', 'vec3(.914,.608,.718)', 'vec3(.439,.263,.365)', 'vec3(.843,.522,.620)'),
-    night: frag('vec3(.082,.063,.102)', 'vec3(.78,.36,.52)', 'vec3(.36,.18,.30)', 'vec3(.42,.30,.62)')
+    light: frag('vec3(.992,.968,.976)', 'vec3(.765,.318,.486)', 'vec3(.945,.663,.773)', 'vec3(.804,.647,.898)'),
+    dark: frag('vec3(.180,.130,.175)', 'vec3(.925,.565,.700)', 'vec3(.480,.250,.390)', 'vec3(.820,.480,.640)'),
+    night: frag('vec3(.075,.055,.098)', 'vec3(.84,.34,.54)', 'vec3(.42,.18,.34)', 'vec3(.48,.30,.70)')
   };
 
   function init(canvas) {
