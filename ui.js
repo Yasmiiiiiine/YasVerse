@@ -64,6 +64,7 @@
     "CONCURRENCE & THREADS": "CONCURRENCY & THREADS",
     "Rapport : Correction des problèmes de concurrence dans un système de réservation de billets": "Report: Fixing concurrency problems in a ticket reservation system",
     "Ce projet consiste à développer un système de réservation de billets de bus en langage C, utilisant les threads POSIX (Pthreads). Deux versions du programme sont étudiées : codefaux.c, version initiale contenant plusieurs problèmes liés à la concurrence, et codevrai.c, version corrigée qui utilise des mécanismes de synchronisation pour assurer le bon fonctionnement du système.": "This project consists of developing a bus ticket reservation system in C using POSIX threads (Pthreads). Two versions of the program are studied: codefaux.c, the initial version with several concurrency problems, and codevrai.c, the corrected version that uses synchronization mechanisms to ensure the system works properly.",
+    "Date de réalisation : 27/11/2026": "Date of completion: 27/11/2026",
     "Consulter le rapport PDF ↗": "Read the PDF report ↗",
     "CYBERSÉCURITÉ": "CYBERSECURITY",
     "CyberShield AI · sécurité renforcée": "CyberShield AI · hardened security",
