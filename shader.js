@@ -26,20 +26,20 @@
       ' float f2=fbm(q*1.1+3.7);',
       ' float f3=fbm(q*.95+7.1);',
       ' vec3 col=' + base + ';',
-      ' col=mix(col,' + c2 + ',smoothstep(.30,.62,f2)*.82);',
-      ' col=mix(col,' + c1 + ',smoothstep(.38,.66,f1)*.72);',
-      ' col=mix(col,' + c3 + ',smoothstep(.42,.72,f3)*.58);',
+      ' col=mix(col,' + c2 + ',smoothstep(.32,.66,f2)*.64);',
+      ' col=mix(col,' + c1 + ',smoothstep(.40,.70,f1)*.48);',
+      ' col=mix(col,' + c3 + ',smoothstep(.44,.75,f3)*.44);',
       ' float fold=1.-abs(f1*2.-1.);',
-      ' col=mix(col,' + c1 + ',pow(fold,3.)*.35);',
+      ' col=mix(col,' + c1 + ',pow(fold,3.2)*.24);',
       ' gl_FragColor=vec4(col,1.);',
       '}'
     ].join('\n');
   }
 
   var PALETTES = {
-    light: frag('vec3(.992,.968,.976)', 'vec3(.765,.318,.486)', 'vec3(.945,.663,.773)', 'vec3(.804,.647,.898)'),
-    dark: frag('vec3(.180,.130,.175)', 'vec3(.925,.565,.700)', 'vec3(.480,.250,.390)', 'vec3(.820,.480,.640)'),
-    night: frag('vec3(.075,.055,.098)', 'vec3(.84,.34,.54)', 'vec3(.42,.18,.34)', 'vec3(.48,.30,.70)')
+    light: frag('vec3(.992,.970,.978)', 'vec3(.820,.420,.568)', 'vec3(.956,.745,.828)', 'vec3(.850,.735,.920)'),
+    dark: frag('vec3(.180,.130,.175)', 'vec3(.915,.580,.710)', 'vec3(.460,.250,.380)', 'vec3(.800,.480,.630)'),
+    night: frag('vec3(.075,.055,.098)', 'vec3(.82,.35,.53)', 'vec3(.40,.18,.33)', 'vec3(.46,.30,.68)')
   };
 
   function init(canvas) {

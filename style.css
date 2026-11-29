@@ -74,8 +74,8 @@ h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 /* ---- shaders (héro clair + contact sombre) ---- */
 .contact{position:relative}
 .hero-shader,.contact-shader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block}
-.hero-shader{opacity:1}
-.contact-shader{opacity:1}
+.hero-shader{opacity:.78}
+.contact-shader{opacity:.78}
 .hero>*:not(.hero-shader){position:relative;z-index:1}
 .contact>.wrap{z-index:1}
 
