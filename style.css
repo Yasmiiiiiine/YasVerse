@@ -455,3 +455,6 @@ html[data-theme=dark] .mini-art{--mp-s:#8a6479;--mp-f:#2f2434;--mp-t:#eab9cd;--m
 @keyframes mpScan{0%{transform:translateY(0)}60%,100%{transform:translateY(70px)}}
 @keyframes mpFloat{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.mini-art *{animation:none!important}}
+
+/* Date de réalisation */
+.date-realisation{font-size:10px;color:#a68896;letter-spacing:.04em;margin-top:2px}

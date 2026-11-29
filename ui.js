@@ -90,13 +90,14 @@
     "ET MAINTENANT ?": "WHAT’S NEXT?", "Une idée, une question,": "An idea, a question,", "une opportunité ?": "an opportunity?",
     "Je serais ravie d’échanger avec vous.": "I’d be delighted to hear from you.", "Écrivez-moi ↗": "Write to me ↗", "Voir mon GitHub ↗": "See my GitHub ↗",
     "Conçu avec curiosité et une touche de rose.": "Made with curiosity and a touch of pink.", "Retour en haut ↑": "Back to top ↑",
+    "Date de réalisation : 27/11/2026": "Date of completion: 27/11/2026",
     /* attributs et balises meta */
     "Navigation principale": "Main navigation",
     "Partager mon profil — QR code vers yas-verse.vercel.app": "Share my profile — QR code to yas-verse.vercel.app",
     "QR code pour partager le profil de Rabia Yasmine": "QR code to share Rabia Yasmine’s profile",
     "Portrait de Rabia Yasmine": "Portrait of Rabia Yasmine",
     "Démonstration vidéo du projet Compus Travail": "Video demo of the Compus Travail project",
-    "Découvrez le profil, les formations et les projets de Rabia Yasmine, étudiante en informatique à Bouira.": "Discover the profile, training and projects of Rabia Yasmine, a computer science student in Bouira.",
+    "Découvrez le portfolio, les formations et les projets de Rabia Yasmine, étudiante en informatique à Bouira.": "Discover the portfolio, training and projects of Rabia Yasmine, a computer science student in Bouira.",
     "YasVerse, le portfolio numérique de Rabia Yasmine, étudiante en informatique à Bouira.": "YasVerse, the digital portfolio of Rabia Yasmine, a computer science student in Bouira."
   };
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
