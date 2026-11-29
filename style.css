@@ -135,14 +135,14 @@ html,body{overflow-x:clip}
 .btn.light{background:#fff7fa;color:#71465a}
 .btn.light:hover{box-shadow:0 8px 28px #00000040}
 
-/* projet « Compus Travail » : pleine largeur, plus de trou dans la grille */
-.project-campus{grid-column:1/-1}
+/* projets pleine largeur : Compus Travail & Outil Correcteur EU */
+.project-campus,.project-correcteur{grid-column:1/-1}
 .project-campus .campus-video-wrap video{background:#14151b}
 @media(min-width:781px){
-  .project-campus{display:grid;grid-template-columns:1.05fr 1fr}
-  .project-campus .art{height:100%;min-height:340px}
+  .project-campus,.project-correcteur{display:grid;grid-template-columns:1.05fr 1fr}
+  .project-campus .art,.project-correcteur .art{height:100%;min-height:340px}
   .project-campus .campus-video-wrap video{height:100%!important;min-height:340px}
-  .project-campus .project-body>p{min-height:0}
+  .project-campus .project-body>p,.project-correcteur .project-body>p{min-height:0}
 }
 @media(min-width:781px){.hero>.scroll{position:absolute;left:50%;right:auto;bottom:36px;transform:translateX(-50%)}}
 
@@ -471,3 +471,23 @@ html[data-theme=dark] .mini-art{--mp-s:#8a6479;--mp-f:#2f2434;--mp-t:#eab9cd;--m
 .practice>span .sakura-ico{width:18px;height:18px;vertical-align:0}
 .mark .sakura-ico{width:20px;height:20px;vertical-align:0}
 .core .detect-ico{width:32px;height:32px;display:block}
+
+/* Visuel Outil Correcteur EU */
+.correcteur{background:linear-gradient(135deg,#1d2330,#2a2433);padding:20px}
+.correcteur>label{position:absolute;bottom:12px;font-size:8px;letter-spacing:.2em;color:#d6b8c6}
+.corr-sheet{width:min(330px,92%);border:1px solid #594b5d;border-radius:10px;overflow:hidden;background:#171a24;box-shadow:0 18px 36px #09070d66}
+.corr-head{height:26px;background:#2f2836;color:#e89db9;padding:5px 10px;font-size:9px;display:flex;align-items:center;justify-content:space-between}
+.corr-head span{color:#c9bac9;font-size:7px;letter-spacing:.12em}
+.corr-graph{padding:10px 12px 4px}
+.corr-graph svg{width:100%;height:auto;display:block}
+.cg-line{fill:none;stroke:#e28aa9;stroke-width:1.6;stroke-dasharray:4 3;opacity:.75}
+.cg-node{fill:#262b3a;stroke:#8b97b3;stroke-width:1.4}
+.cg-mid{stroke:#f2c96d}
+.cg-ok{stroke:#7fd19e}
+.cg-out{stroke:#e28aa9;fill:#3b2230}
+.cg-t{fill:#f4e9ef;font:700 6.5px var(--sans);text-anchor:middle}
+.corr-stats{display:flex;gap:6px;justify-content:space-between;padding:8px 12px 12px;border-top:1px solid #2b2f3d}
+.corr-stats span{flex:1;text-align:center;padding:5px 4px;border-radius:6px;background:#222634;color:#cbbcc8;font-size:8.5px}
+.corr-stats b{display:block;font-size:11px;color:#fff}
+.corr-stats .cs-fix b{color:#f5d57a}
+.corr-stats .cs-check b{color:#f2a679}
