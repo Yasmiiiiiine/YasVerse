@@ -300,7 +300,7 @@ html[data-theme=dark] .menu .bars i{background:#f3e9ef}
 .mini-project-heading h3{margin:0;font:600 19px/1.35 var(--serif);color:var(--ink)}
 .mini-project-heading h3 em{color:var(--rose);font-weight:500}
 .mini-project-context{flex:none;color:var(--muted);font-size:8px;letter-spacing:.12em}
-.mini-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mini-project{display:block;padding:14px 16px 13px;border:1px solid #f0e5ea;border-radius:10px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
 .mini-project-meta{display:flex;justify-content:space-between;color:#a18f9a;font-size:8px;letter-spacing:.11em}
 .mini-project-meta span:first-child{color:var(--rose);font-weight:700}
@@ -317,7 +317,6 @@ html[data-theme=dark] .mini-project p,html[data-theme=dark] .mini-project-contex
 /* Mini-projets : titres longs et contexte lisibles sur téléphone */
 .mini-project h4,.mini-project p{overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:580px){.mini-project-context{white-space:normal;letter-spacing:.08em;line-height:1.5}.mini-project-meta{gap:8px}.mini-project p{font-size:11px}.mini-project-note{font-size:10px}}
-@media(min-width:581px) and (max-width:900px){.mini-project:last-child{grid-column:1/-1}}
 
 /* Partage du profil (clic sur le QR code) */
 .profil-qr{cursor:pointer}
