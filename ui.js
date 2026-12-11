@@ -117,7 +117,7 @@
     "Partager mon profil — QR code vers yas-verse.vercel.app": "Share my profile — QR code to yas-verse.vercel.app",
     "QR code pour partager le profil de Rabia Yasmine": "QR code to share Rabia Yasmine’s profile",
     "Portrait de Rabia Yasmine": "Portrait of Rabia Yasmine",
-    "Démonstration vidéo du projet Compus Travail": "Video demo of the Compus Travail project",
+    "Démonstration vidéo du projet Campus Travail": "Video demo of the Campus Travail project",
     "Découvrez le portfolio, les formations et les projets de Rabia Yasmine, étudiante en informatique à Bouira.": "Discover the portfolio, training and projects of Rabia Yasmine, a computer science student in Bouira.",
     "YasVerse, le portfolio numérique de Rabia Yasmine, étudiante en informatique à Bouira.": "YasVerse, the digital portfolio of Rabia Yasmine, a computer science student in Bouira."
   };
