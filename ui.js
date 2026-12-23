@@ -100,7 +100,7 @@
     "1 039 tronçons calculés · 846 identiques à l’Excel · 193 écarts expliqués.": "1,039 segments computed · 846 identical to Excel · 193 discrepancies explained.",
     "Prochaines étapes": "Next steps",
     "Essai sur les postes Windows du bureau, confirmation des sens d’écoulement et lecture des plans DXF.": "Testing on the office’s Windows PCs, confirming flow directions and reading DXF drawings.",
-    "Rapport technique mis à jour le 23 décembre 2026 — Yasmine Rabia.": "Technical report updated on 23 December 2026 — Yasmine Rabia.",
+    "Rapport technique rédigé le 28 novembre 2026 — Yasmine Rabia.": "Technical report written on 28 November 2026 — Yasmine Rabia.",
     "Télécharger le logiciel (.zip) ↓": "Download the software (.zip) ↓",
     "Consulter le rapport PDF ↗": "Read the PDF report ↗",
     "Toujours en train d’explorer": "Always exploring",
