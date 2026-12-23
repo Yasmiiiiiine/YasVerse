@@ -101,7 +101,6 @@
     "Prochaines étapes": "Next steps",
     "Essai sur les postes Windows du bureau, confirmation des sens d’écoulement et lecture des plans DXF.": "Testing on the office’s Windows PCs, confirming flow directions and reading DXF drawings.",
     "Rapport technique mis à jour le 23 décembre 2026 — Yasmine Rabia.": "Technical report updated on 23 December 2026 — Yasmine Rabia.",
-    "Ancienne version en ligne ↗": "Previous online version ↗",
     "Télécharger le logiciel (.zip) ↓": "Download the software (.zip) ↓",
     "Consulter le rapport PDF ↗": "Read the PDF report ↗",
     "Toujours en train d’explorer": "Always exploring",
