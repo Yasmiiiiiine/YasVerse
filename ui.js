@@ -85,7 +85,7 @@
     "Projet conçu par Rabia Yasmine et Khobizi Ibtessam.": "Project designed by Rabia Yasmine and Khobizi Ibtessam.",
     "STAGE EN ENTREPRISE": "COMPANY INTERNSHIP", "En cours · Réseau d’assainissement": "Ongoing · Sewerage network",
     "Outils numériques pour le réseau d’assainissement": "Digital tools for sewerage networks",
-    "Stage pratique au sein d’un bureau d’études : analyse des tableaux de calcul de débit cumulé sur plus de mille tronçons, exploitation de plans AutoCAD (DXF) et développement d’un logiciel Windows autonome pour automatiser le contrôle et la correction des formules Excel.": "Practical internship in an engineering consultancy: analysing cumulative flow spreadsheets across over a thousand pipe segments, reading AutoCAD (DXF) drawings and building a standalone Windows app to automate Excel formula checking and correction.",
+    "Stage pratique au sein du Centre d’Études et de Réalisations en Urbanisme de Blida (SPA URBAB), branche de Bouira : analyse des tableaux de calcul de débit cumulé sur plus de mille tronçons, exploitation de plans AutoCAD (DXF) et développement d’un logiciel Windows autonome pour automatiser le contrôle et la correction des formules Excel.": "Practical internship at the Centre for Urban Planning Studies and Projects of Blida (SPA URBAB), Bouira branch: analysing cumulative flow spreadsheets across over a thousand pipe segments, reading AutoCAD (DXF) drawings and building a standalone Windows app to automate Excel formula checking and correction.",
     "Réseau d’assainissement": "Sewerage network",
     "LOGICIEL WINDOWS · HORS LIGNE": "WINDOWS SOFTWARE · OFFLINE",
     "PROJET DE STAGE": "INTERNSHIP PROJECT",
