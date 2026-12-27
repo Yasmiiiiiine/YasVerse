@@ -603,3 +603,18 @@ html[data-theme=dark] .mp-bar-row i{background:#3a2d40}
 html[data-theme=dark] .mp-charts a{background:#201826;border-color:#3d2f41}
 html[data-theme=dark] .mp-charts span{background:#2b2131;border-top-color:#3d2f41;color:#f0a8c4}
 @media(max-width:580px){.mp-kpis,.mp-charts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mp-charts-2{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-kpi b{font-size:11.5px}.mp-bar-row{grid-template-columns:68px minmax(0,1fr) 52px;font-size:9px}}
+
+/* ===== Challenge Windows : preuves & étapes validées ===== */
+.project-grid{align-items:start}
+.cw-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cw-steps li{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border-radius:8px;border:1px solid #f0e1e7;background:#fff9fb}
+.cw-ok{flex:none;width:18px;height:18px;border-radius:999px;background:#e8f6ee;color:#27724c;border:1px solid #c6e8d4;display:grid;place-items:center;font:700 10px/1 var(--sans);margin-top:1px}
+.cw-steps b{display:block;font:600 11px/1.3 var(--sans);color:var(--ink)}
+.cw-steps small{display:block;margin-top:1px;font:500 10px/1.35 var(--sans);color:var(--muted)}
+.cw-defense{margin-top:10px;padding:8px 9px;border-radius:8px;border:1px solid #f0e1e7;background:#fff9fb}
+.cw-chips{margin-top:5px}
+.cw-chips span{font-size:10px;padding:3px 8px}
+html[data-theme=dark] .cw-steps li,html[data-theme=dark] .cw-defense{background:#201826;border-color:#3d2f41}
+html[data-theme=dark] .cw-steps b{color:#f1e8ee}
+html[data-theme=dark] .cw-steps small{color:#bcafb8}
+html[data-theme=dark] .cw-ok{background:#1b3328;color:#8ee0b1;border-color:#2e5a44}

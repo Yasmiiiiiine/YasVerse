@@ -107,7 +107,29 @@
     "analyse des services": "service analysis", "environnement contrôlé": "controlled environment", "● laboratoire terminé": "● lab completed",
     "PROJET DE FORMATION": "TRAINING PROJECT",
     "Projet final de formation réalisé dans un laboratoire d’apprentissage : reconnaissance, analyse d’une machine Windows cible et documentation des étapes dans un rapport.": "Final training project carried out in a learning lab: reconnaissance, analysis of a target Windows machine and documentation of the steps in a report.",
-    "Lab contrôlé": "Controlled lab", "Consulter le PDF de présentation ↗": "Read the presentation PDF ↗",
+    "Lab contrôlé": "Controlled lab",
+    "● Salle terminée · 5 / 5 étapes": "● Room completed · 5 / 5 steps",
+    "salle validée": "room cleared",
+    "Voir les étapes & résultats": "See steps & results",
+    "Ports : Microsoft Web, MySQL, 8080 (OSCommerce 2.3.4)": "Ports : Microsoft Web, MySQL, 8080 (OSCommerce 2.3.4)",
+    "Shell : RCE Python (Exploit-DB) → RCE_SHELL$": "Shell : Python RCE (Exploit-DB) → RCE_SHELL$",
+    "Accès : Administrateur · root.txt.txt récupéré (OK)": "Access : Administrator · root.txt.txt retrieved (OK)",
+    "Hashes : SAM / SYSTEM vidés · NTLM cassé (OK)": "Hashes : SAM / SYSTEM dumped · NTLM cracked (OK)",
+    "Reconnaissance": "Reconnaissance",
+    "Scan ciblé des ports & services (8080, MySQL)": "Targeted port & service scan (8080, MySQL)",
+    "Vulnérabilités": "Vulnerabilities",
+    "OSCommerce 2.3.4 & répertoires exposés": "OSCommerce 2.3.4 & exposed directories",
+    "Exploitation (RCE)": "Exploitation (RCE)",
+    "Script Python Exploit-DB → shell web": "Exploit-DB Python script → web shell",
+    "Escalade de privilèges": "Privilege escalation",
+    "Accès administrateur & flag root.txt": "Administrator access & root.txt flag",
+    "Extraction d’identifiants": "Credential extraction",
+    "Ruches SAM/SYSTEM & cassage NTLM": "SAM/SYSTEM hives & NTLM cracking",
+    "Défenses recommandées": "Recommended defences",
+    "Correctifs immédiats": "Immediate patching",
+    "Segmentation réseau": "Network segmentation",
+    "Surveillance active": "Active monitoring",
+    "Consulter le PDF de présentation ↗": "Read the presentation PDF ↗",
     "Votre navigateur ne prend pas en charge la vidéo.": "Your browser does not support video.", "Télécharger la vidéo": "Download the video",
     "PROJET EN COURS": "PROJECT IN PROGRESS",
     "Un pont numérique entre le parcours universitaire et la vie professionnelle. La plateforme aide les étudiants et diplômés à valoriser leurs compétences, à découvrir des offres et à suivre leurs candidatures, tout en permettant aux entreprises de repérer des profils adaptés.": "A digital bridge between university studies and working life. The platform helps students and graduates showcase their skills, discover job offers and track their applications, while allowing companies to spot suitable profiles.",
@@ -163,6 +185,9 @@
     "Comparaison des performances et surréservations": "Performance and overbooking comparison",
     "Graphique avant/après surréservations": "Before/after overbooking chart",
     "Graphique comparatif des temps Tourniquet vs rwlock_t": "Turnstile vs rwlock_t timing comparison chart",
+    "Résultats clés du Challenge Windows": "Key Windows Challenge results",
+    "Synthèse de la chaîne d’exploitation Blueprint": "Blueprint exploitation chain summary",
+    "Cinq étapes validées du laboratoire": "Five completed lab steps",
     "Découvrez le portfolio, les formations et les projets de Rabia Yasmine, étudiante en informatique à Bouira.": "Discover the portfolio, training and projects of Rabia Yasmine, a computer science student in Bouira.",
     "YasVerse, le portfolio numérique de Rabia Yasmine, étudiante en informatique à Bouira.": "YasVerse, the digital portfolio of Rabia Yasmine, a computer science student in Bouira."
   };
@@ -182,7 +207,7 @@
     while (w.nextNode()) textNodes.push(w.currentNode);
   }
   var ATTRS = [['nav', 'aria-label'], ['.profil-qr', 'aria-label'], ['.profil-qr img', 'alt'], ['.portrait img', 'alt'], ['video', 'aria-label'],
-    ['.mp-proof', 'aria-label'], ['.mp-terminal', 'aria-label'], ['.mp-bars', 'aria-label'], ['.mp-charts img', 'alt'],
+    ['.mp-proof', 'aria-label'], ['.mp-terminal', 'aria-label'], ['.mp-bars', 'aria-label'], ['.cw-steps', 'aria-label'], ['.mp-charts img', 'alt'],
     ['meta[name="description"]', 'content'], ['meta[property="og:title"]', 'content'], ['meta[property="og:description"]', 'content'], ['meta[name="twitter:title"]', 'content']];
   var origAttr = [], origTitle = document.title;
 
