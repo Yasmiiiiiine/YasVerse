@@ -153,8 +153,6 @@
     "Objectif": "Objective",
     "Ce que fait l’outil": "What the tool does",
     "Détection des départs, jonctions et branches, calcul hydraulique, contrôle ligne par ligne contre l’Excel et export des résultats.": "Detects starting points, junctions and branches, runs the hydraulic calculation, checks line by line against Excel and exports results.",
-    "Résultats (El Maamria)": "Results (El Maamria)",
-    "1 039 tronçons calculés · 846 identiques à l’Excel · 193 écarts expliqués.": "1,039 segments computed · 846 identical to Excel · 193 discrepancies explained.",
     "Prochaines étapes": "Next steps",
     "Essai sur les postes Windows du centre, confirmation des sens d’écoulement et lecture des plans DXF.": "Testing on the centre’s Windows PCs, confirming flow directions and reading DXF drawings.",
     "Rapport technique rédigé le 28 novembre 2026 — Yasmine Rabia.": "Technical report written on 28 November 2026 — Yasmine Rabia.",
