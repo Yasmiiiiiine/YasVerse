@@ -553,3 +553,49 @@ footer>p,footer>a:not(.brand),footer>small{font-size:11px}
   .project h3{font-size:23.5px}
   .contact h2{font-size:42px}
 }
+
+/* ===== CampusIndex : preuve de fonctionnement et benchmarks ===== */
+.mini-project-grid{align-items:start}
+.mp-proof{margin-top:11px;padding:10px 11px;border:1px solid #f2e0e7;border-radius:9px;background:linear-gradient(135deg,#fff8fb,#fdf2f6)}
+.mp-status{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#e8f6ee;color:#27724c;border:1px solid #c6e8d4;font:700 9.5px/1.4 var(--sans);letter-spacing:.03em}
+.mp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+.mp-kpi{padding:6px 5px;border-radius:7px;background:#fff;border:1px solid #f0e1e7;text-align:center}
+.mp-kpi b{display:block;font:700 13px/1.25 var(--sans);color:var(--darkrose);font-variant-numeric:tabular-nums}
+.mp-kpi small{display:block;margin-top:2px;font:500 9px/1.25 var(--sans);color:var(--muted)}
+.mp-details{margin-top:11px;padding-top:9px;border-top:1px dashed #ecd7df}
+.mp-details summary{max-width:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;color:var(--darkrose);list-style:none}
+.mp-details summary::-webkit-details-marker{display:none}
+.mp-details summary span{transition:transform .2s var(--ease)}
+.mp-details[open] summary span{transform:rotate(45deg)}
+.mp-terminal{margin-top:9px;border-radius:8px;overflow:hidden;border:1px solid #3f3142;background:#1c1622}
+.mp-term-head{display:flex;align-items:center;justify-content:space-between;padding:4px 9px;background:#2b2133;color:#e89db9;font:600 8px ui-monospace,'Cascadia Code','Fira Code',monospace}
+.mp-term-head span{color:#d3c3d1;font-size:8.5px}
+.mp-terminal p{margin:0;padding:8px 10px;color:#b9e8cb;font:500 9.5px/1.55 ui-monospace,'Cascadia Code','Fira Code',monospace}
+.mp-bars{display:grid;gap:8px;margin-top:10px}
+.mp-bar-group{padding:8px 9px;border-radius:8px;border:1px solid #f0e1e7;background:#fff9fb}
+.mp-bar-title{display:block;margin-bottom:5px;font:700 9.5px/1.3 var(--sans);color:var(--ink)}
+.mp-bar-row{display:grid;grid-template-columns:78px minmax(0,1fr) 56px;align-items:center;gap:6px;margin-top:4px;font:500 9.5px/1.2 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.mp-bar-row i{display:block;height:6px;border-radius:999px;background:#f0e3e9;overflow:hidden}
+.mp-fill{display:block;height:100%;min-width:5px;border-radius:999px;background:#b9a4b3}
+.mp-fill-main{background:linear-gradient(90deg,var(--rose),var(--darkrose))}
+.mp-bar-row em{font-style:normal;text-align:right;font-weight:600;color:var(--ink)}
+.mp-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.mp-charts a{display:block;border:1px solid #f0e1e7;border-radius:7px;overflow:hidden;background:#fff;text-decoration:none;transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.mp-charts a:hover{transform:translateY(-2px);border-color:var(--rose)}
+.mp-charts img{display:block;width:100%;height:74px;object-fit:contain;background:#fff;padding:2px}
+.mp-charts span{display:block;padding:3px 4px;text-align:center;font:600 9px/1.2 var(--sans);color:var(--darkrose);background:#fff8fb;border-top:1px solid #f2e0e7}
+.mp-details>small{display:block;margin-top:8px;font:500 9.5px/1.45 var(--sans);color:var(--muted)}
+.mini-project>.date-realisation{display:block;margin-top:8px}
+.mini-project>.project-link{display:inline-flex;margin-top:10px}
+html[data-theme=dark] .mp-proof{background:linear-gradient(135deg,#2a2030,#231b29);border-color:#433246}
+html[data-theme=dark] .mp-status{background:#1b3328;color:#8ee0b1;border-color:#2e5a44}
+html[data-theme=dark] .mp-kpi{background:#211926;border-color:#3f3042}
+html[data-theme=dark] .mp-kpi b{color:#f0a8c4}
+html[data-theme=dark] .mp-details{border-top-color:#463449}
+html[data-theme=dark] .mp-details summary{color:#f0a8c4}
+html[data-theme=dark] .mp-bar-group{background:#201826;border-color:#3d2f41}
+html[data-theme=dark] .mp-bar-title,html[data-theme=dark] .mp-bar-row em{color:#f1e8ee}
+html[data-theme=dark] .mp-bar-row i{background:#3a2d40}
+html[data-theme=dark] .mp-charts a{background:#201826;border-color:#3d2f41}
+html[data-theme=dark] .mp-charts span{background:#2b2131;border-top-color:#3d2f41;color:#f0a8c4}
+@media(max-width:580px){.mp-kpis,.mp-charts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mp-kpi b{font-size:11.5px}.mp-bar-row{grid-template-columns:68px minmax(0,1fr) 52px;font-size:9px}}

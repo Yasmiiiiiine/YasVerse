@@ -61,6 +61,29 @@
     "C++17 · C/PTHREADS": "C++17 · C/PTHREADS",
     "STRUCTURES DE DONNÉES": "DATA STRUCTURES",
     "Application console C++17 fondée sur un arbre B+ pour gérer des dossiers étudiants : insertions, recherches, suppressions, plages d’identifiants, import/export TSV et benchmark comparatif.": "A C++17 console application using a B+ tree to manage student records: insertions, searches, deletions, ID ranges, TSV import/export and comparative benchmarking.",
+    "● Auto-test validé · 5 000 ops": "● Self-test passed · 5,000 ops",
+    "2 000 plages": "2,000 ranges",
+    "plus rapide que hash": "faster than hash",
+    "dossiers UCI": "UCI records",
+    "Voir les tests & benchmarks": "See tests & benchmarks",
+    "PASS — insertions, recherches, plages, mises à jour, suppressions, emprunts/fusions, contraction de racine et 5 000 opérations aléatoires comparées à std::map.": "PASS — inserts, lookups, ranges, updates, deletes, borrow/merge, root shrink and 5,000 randomized operations checked against std::map.",
+    "Plage · 2 000 requêtes inclusives": "Range · 2,000 inclusive queries",
+    "Linéaire": "Linear",
+    "Recherche exacte · 20 000 requêtes": "Exact lookup · 20,000 queries",
+    "Construction · 30 index": "Build · 30 indexes",
+    "Vecteur trié": "Sorted vector",
+    "Plage ↗": "Range ↗",
+    "Exacte ↗": "Lookup ↗",
+    "Construction ↗": "Build ↗",
+    "0,296 ms": "0.296 ms",
+    "0,423 ms": "0.423 ms",
+    "1,336 ms": "1.336 ms",
+    "8,394 ms": "8.394 ms",
+    "3,406 ms": "3.406 ms",
+    "7,533 ms": "7.533 ms",
+    "25,169 ms": "25.169 ms",
+    "1 044": "1,044",
+    "Mesures réelles (médiane de 7 lots, GCC 13.3.0 -O2, jeu UCI Student Performance · 1 044 dossiers).": "Real measurements (median of 7 runs, GCC 13.3.0 -O2, UCI Student Performance dataset · 1,044 records).",
     "CONCURRENCE & THREADS": "CONCURRENCY & THREADS",
     "Rapport : Correction des problèmes de concurrence dans un système de réservation de billets": "Report: Fixing concurrency problems in a ticket reservation system",
     "Ce projet consiste à développer un système de réservation de billets de bus en langage C, utilisant les threads POSIX (Pthreads). Deux versions du programme sont étudiées : codefaux.c, version initiale contenant plusieurs problèmes liés à la concurrence, et codevrai.c, version corrigée qui utilise des mécanismes de synchronisation pour assurer le bon fonctionnement du système.": "This project consists of developing a bus ticket reservation system in C using POSIX threads (Pthreads). Two versions of the program are studied: codefaux.c, the initial version with several concurrency problems, and codevrai.c, the corrected version that uses synchronization mechanisms to ensure the system works properly.",
@@ -117,6 +140,12 @@
     "QR code pour partager le profil de Rabia Yasmine": "QR code to share Rabia Yasmine’s profile",
     "Portrait de Rabia Yasmine": "Portrait of Rabia Yasmine",
     "Démonstration vidéo du projet Compus Travail": "Video demo of the Compus Travail project",
+    "Résultats clés de CampusIndex": "Key CampusIndex results",
+    "Résultat de l’auto-test CampusIndex": "CampusIndex self-test result",
+    "Comparaison des temps médians en millisecondes": "Median time comparison in milliseconds",
+    "Graphique de recherche par plage CampusIndex": "CampusIndex range query chart",
+    "Graphique de recherche exacte CampusIndex": "CampusIndex exact lookup chart",
+    "Graphique de construction CampusIndex": "CampusIndex build time chart",
     "Découvrez le portfolio, les formations et les projets de Rabia Yasmine, étudiante en informatique à Bouira.": "Discover the portfolio, training and projects of Rabia Yasmine, a computer science student in Bouira.",
     "YasVerse, le portfolio numérique de Rabia Yasmine, étudiante en informatique à Bouira.": "YasVerse, the digital portfolio of Rabia Yasmine, a computer science student in Bouira."
   };
@@ -136,6 +165,7 @@
     while (w.nextNode()) textNodes.push(w.currentNode);
   }
   var ATTRS = [['nav', 'aria-label'], ['.profil-qr', 'aria-label'], ['.profil-qr img', 'alt'], ['.portrait img', 'alt'], ['video', 'aria-label'],
+    ['.mp-proof', 'aria-label'], ['.mp-terminal', 'aria-label'], ['.mp-bars', 'aria-label'], ['.mp-charts img', 'alt'],
     ['meta[name="description"]', 'content'], ['meta[property="og:title"]', 'content'], ['meta[property="og:description"]', 'content'], ['meta[name="twitter:title"]', 'content']];
   var origAttr = [], origTitle = document.title;
 
