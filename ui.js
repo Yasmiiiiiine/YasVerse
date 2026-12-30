@@ -16,7 +16,7 @@
     "Le numérique": "Technology", "avec": "with", "curiosité": "curiosity", "et intention.": "and intention.",
     "Bienvenue dans mon univers. Je suis Rabia Yasmine, étudiante en troisième année d’informatique, passionnée par la programmation, la cybersécurité et les idées qui prennent forme.": "Welcome to my universe. I’m Rabia Yasmine, a third-year computer science student passionate about programming, cybersecurity and ideas taking shape.",
     "Découvrir mes projets": "Discover my projects", "Explorer mon profil ↓": "Explore my profile ↓",
-    "Mon profil": "My profile", "Cliquez pour": "Click to", "partager": "share",
+    "Partager": "Share",
     "— Apprendre · construire · partager": "— Learn · build · share",
     "Ajoutez votre photo": "Add your photo",
     "Informatique & technologies": "Computer science & technology",
@@ -168,8 +168,8 @@
     "Date de réalisation : 27/11/2026": "Date of completion: 27/11/2026",
     /* attributs et balises meta */
     "Navigation principale": "Main navigation",
-    "Partager mon profil — QR code vers yas-verse.vercel.app": "Share my profile — QR code to yas-verse.vercel.app",
-    "QR code pour partager le profil de Rabia Yasmine": "QR code to share Rabia Yasmine’s profile",
+    "Partager mon profil — cliquez pour partager yas-verse.vercel.app": "Share my profile — click to share yas-verse.vercel.app",
+    "Cliquez pour partager mon profil": "Click to share my profile",
     "Portrait de Rabia Yasmine": "Portrait of Rabia Yasmine",
     "Démonstration vidéo du projet Compus Travail": "Video demo of the Compus Travail project",
     "Résultats clés de CampusIndex": "Key CampusIndex results",
@@ -204,7 +204,7 @@
     });
     while (w.nextNode()) textNodes.push(w.currentNode);
   }
-  var ATTRS = [['nav', 'aria-label'], ['.profil-qr', 'aria-label'], ['.profil-qr img', 'alt'], ['.portrait img', 'alt'], ['video', 'aria-label'],
+  var ATTRS = [['nav', 'aria-label'], ['.portrait-frame', 'aria-label'], ['.portrait-frame', 'title'], ['.portrait img', 'alt'], ['video', 'aria-label'],
     ['.mp-proof', 'aria-label'], ['.mp-terminal', 'aria-label'], ['.mp-bars', 'aria-label'], ['.cw-steps', 'aria-label'], ['.mp-charts img', 'alt'],
     ['meta[name="description"]', 'content'], ['meta[property="og:title"]', 'content'], ['meta[property="og:description"]', 'content'], ['meta[name="twitter:title"]', 'content']];
   var origAttr = [], origTitle = document.title;

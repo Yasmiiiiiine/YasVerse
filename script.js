@@ -127,15 +127,15 @@
     requestAnimationFrame(frame);
   }
 
-  /* carte QR du cerisier : flotte, se tourne vers le curseur, la branche suit légèrement */
-  var profil = document.querySelector('[data-profil]');
-  if (profil) {
-    var card = profil.querySelector('.profil-qr'), branch = profil.querySelector('.profil-branch');
-    actor(profil, function (look, t, m) {
+  /* portrait : flotte, se tourne vers le curseur, la branche suit légèrement */
+  var portraitFrame = document.querySelector('.portrait-frame');
+  if (portraitFrame && !reduced) {
+    var branch = portraitFrame.querySelector('.profil-branch');
+    actor(portraitFrame, function (look, t, m) {
       var bob = Math.sin(t * 1.6) * 4 * m;
-      card.style.transform = 'perspective(800px) translate3d(' + (look.x * 6).toFixed(2) + 'px,' + (bob + look.y * 4).toFixed(2) + 'px,0) ' +
-        'rotateY(calc(' + (look.x * 14).toFixed(2) + 'deg + var(--try, 0deg))) rotateX(calc(' + (-look.y * 10).toFixed(2) + 'deg + var(--trx, 0deg))) rotateZ(' + (Math.sin(t * 1.1) * 0.8 * m - look.x * 1.2).toFixed(2) + 'deg)';
-      if (branch) branch.style.translate = (look.x * -9).toFixed(2) + 'px ' + (bob * 0.6 + look.y * -5).toFixed(2) + 'px';
+      portraitFrame.style.transform = 'perspective(900px) translate3d(' + (look.x * 5).toFixed(2) + 'px,' + (bob + look.y * 3).toFixed(2) + 'px,0) ' +
+        'rotateY(calc(' + (look.x * 8).toFixed(2) + 'deg + var(--try, 0deg))) rotateX(calc(' + (-look.y * 6).toFixed(2) + 'deg + var(--trx, 0deg))) rotateZ(' + (Math.sin(t * 1.1) * 0.6 * m - look.x * 0.8).toFixed(2) + 'deg)';
+      if (branch) branch.style.translate = (look.x * -7).toFixed(2) + 'px ' + (bob * 0.6 + look.y * -4).toFixed(2) + 'px';
     });
   }
 
@@ -168,11 +168,11 @@
 })();
 
 
-/* Partage du profil : un clic sur le QR code ouvre le partage (email, Facebook, Telegram, WhatsApp, X, LinkedIn…) */
+/* Partage du profil : un clic ou toucher sur la photo ouvre le partage (email, Facebook, Telegram, WhatsApp, X, LinkedIn…) */
 (function () {
   'use strict';
-  var qr = document.querySelector('.profil-qr');
-  if (!qr) return;
+  var trigger = document.querySelector('.portrait-frame');
+  if (!trigger) return;
   var URL_P = 'https://yas-verse.vercel.app/';
   var T = {
     fr: { title: 'Partager mon portfolio', sub: 'Choisissez où envoyer ce lien.', text: 'Découvre le portfolio de Rabia Yasmine : YasVerse', mail: 'Email', copy: 'Copier', sending: 'Envoi', shared: 'Partagé ✓', morph: 'Changer la forme', name: 'Rabia Yasmine', copied: 'Lien copié ✓', more: 'Plus…', close: 'Fermer' },
@@ -273,7 +273,7 @@
       }
     }, 110);
   }
-  function close() { if (ov) { ov.classList.remove('open'); var pl = ov.querySelector('.share-petals'); if (pl) pl.classList.add('paused'); document.removeEventListener('keydown', onKey); qr.focus(); } }
+  function close() { if (ov) { ov.classList.remove('open'); var pl = ov.querySelector('.share-petals'); if (pl) pl.classList.add('paused'); document.removeEventListener('keydown', onKey); trigger.focus(); } }
   function onKey(e) { if (e.key === 'Escape') close(); }
   function open() {
     if (!ov) {
@@ -305,51 +305,54 @@
     document.addEventListener('keydown', onKey);
     var f = ov.querySelector('a'); if (f) f.focus();
   }
-  qr.setAttribute('role', 'button');
-  qr.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  trigger.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
 })();
 
 
-/* QR code : Tilt Card (la carte s'incline avec le pointeur + reflet) et Breath Rings (anneaux qui respirent) */
+/* Portrait : Tilt Card (la photo s'incline avec le pointeur + reflet) et Breath Rings (anneaux qui respirent) */
 (function () {
   'use strict';
-  var qr = document.querySelector('.profil-qr');
-  if (!qr || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var frame = document.querySelector('.portrait-frame');
+  var portrait = frame && frame.querySelector('.portrait');
+  if (!frame || !portrait || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var rings = document.createElement('span');
-  rings.className = 'qr-breath';
+  rings.className = 'portrait-breath';
   rings.setAttribute('aria-hidden', 'true');
   for (var k = 0; k < 4; k++) {
     var ring = document.createElement('i');
     ring.style.setProperty('--i', k);
     rings.appendChild(ring);
   }
-  qr.insertBefore(rings, qr.firstChild);
+  frame.insertBefore(rings, frame.firstChild);
 
   /* cible (inclinaison + position du reflet) et valeur lissée, appliquées via variables CSS */
   var tgt = { rx: 0, ry: 0 }, cur = { rx: 0, ry: 0 }, raf = 0;
   function loop() {
     cur.rx += (tgt.rx - cur.rx) * 0.22;
     cur.ry += (tgt.ry - cur.ry) * 0.22;
-    qr.style.setProperty('--trx', cur.rx.toFixed(2) + 'deg');
-    qr.style.setProperty('--try', cur.ry.toFixed(2) + 'deg');
+    frame.style.setProperty('--trx', cur.rx.toFixed(2) + 'deg');
+    frame.style.setProperty('--try', cur.ry.toFixed(2) + 'deg');
     if (Math.abs(tgt.rx - cur.rx) + Math.abs(tgt.ry - cur.ry) > 0.02) raf = requestAnimationFrame(loop);
     else raf = 0;
   }
   function go() { if (!raf) raf = requestAnimationFrame(loop); }
-  qr.addEventListener('pointermove', function (e) {
-    var r = qr.getBoundingClientRect();
+  frame.addEventListener('pointermove', function (e) {
+    var r = frame.getBoundingClientRect();
     var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    qr.classList.add('tilting');
-    tgt.rx = (0.5 - py) * 24; tgt.ry = (px - 0.5) * 24;
-    qr.style.setProperty('--gx', (px * 100).toFixed(0) + '%');
-    qr.style.setProperty('--gy', (py * 100).toFixed(0) + '%');
+    frame.classList.add('tilting');
+    tgt.rx = (0.5 - py) * 18; tgt.ry = (px - 0.5) * 18;
+    portrait.style.setProperty('--gx', (px * 100).toFixed(0) + '%');
+    portrait.style.setProperty('--gy', (py * 100).toFixed(0) + '%');
     go();
   });
-  function reset() { qr.classList.remove('tilting'); tgt.rx = 0; tgt.ry = 0; go(); }
-  qr.addEventListener('pointerleave', reset);
-  qr.addEventListener('pointercancel', reset);
-  qr.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') reset(); });
+  function reset() { frame.classList.remove('tilting'); tgt.rx = 0; tgt.ry = 0; go(); }
+  frame.addEventListener('pointerleave', reset);
+  frame.addEventListener('pointercancel', reset);
+  frame.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') reset(); });
 })();
 
 /* Pull Cord : un cordon à tirer vers le bas active / désactive les pétales de sakura */

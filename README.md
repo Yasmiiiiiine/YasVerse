@@ -42,7 +42,7 @@
 - **Sans dépendance de build** : HTML5, CSS3 et JavaScript vanilla pour un chargement rapide.
 - **Bilingue FR / EN** : traduction dynamique côté client et adaptation des nombres (`ui.js`).
 - **Mode clair / sombre** : préférence mémorisée dans `localStorage` sans flash au chargement (`theme-init.js`).
-- **Identité visuelle soignée** : typographies *Cormorant Garamond* + *Plus Jakarta Sans*, animations SVG, shader WebGL (`shader.js`), partage par QR code (`qr-profil.png`).
+- **Identité visuelle soignée** : typographies *Cormorant Garamond* + *Plus Jakarta Sans*, animations SVG, shader WebGL (`shader.js`), partage du portfolio au clic sur la photo.
 - **Sécurité & SEO** : en-têtes HTTP stricts dans `vercel.json` (CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `COOP`), métadonnées Open Graph / Twitter Card, JSON-LD `Person`, `robots.txt` et `sitemap.xml`.
 
 ## Lancer en local
@@ -67,7 +67,7 @@ YasVerse/
 ├── style.css                   # Charte visuelle, responsive et thèmes clair/sombre
 ├── theme-init.js               # Initialisation du thème sans clignotement
 ├── ui.js                       # Bascule FR/EN, mode sombre et interactions UI
-├── script.js                   # Menu mobile, animations et partage QR
+├── script.js                   # Menu mobile, animations et partage au clic sur le portrait
 ├── shader.js                   # Effet visuel WebGL (héros et contact)
 ├── vercel.json                 # En-têtes de sécurité et règles de cache
 ├── campusindex-*.png           # Graphiques de benchmarks CampusIndex
