@@ -372,27 +372,14 @@ html[data-theme=dark] .portrait::after{background:radial-gradient(circle at var(
 @media(max-width:780px){.portrait-breath{--br-base:310px;--br-step:28px}}
 @media(max-width:580px){.portrait-breath{--br-base:292px;--br-step:24px}}
 
-/* ===== Badges du portrait : cadres fleuris de sakura ===== */
-.badge{padding:11px 22px;border-radius:18px 8px 18px 8px;background:linear-gradient(135deg,#fffbfdf5,#fceef4f2);border:1px solid #e7b5c8;box-shadow:0 12px 30px #c9638826,inset 0 0 0 1px #ffffffc8;color:#4f3c49;font-weight:500;overflow:visible}
-.badge::before{content:"";position:absolute;inset:3px;border:1px solid #e9b9cc88;border-radius:14px 5px 14px 5px;pointer-events:none}
-.badge-label{position:relative;z-index:1;white-space:nowrap}
-.badge-bottom{border-radius:8px 18px 8px 18px}
-.badge-bottom::before{border-radius:5px 14px 5px 14px}
-.badge:hover{box-shadow:0 16px 38px #c9638838,inset 0 0 0 1px #fff}
-.badge-flora{position:absolute;z-index:2;pointer-events:none;overflow:visible;color:#7a4b5c;filter:drop-shadow(0 2px 4px #7a4b5c26)}
-.badge-top .bf-main{width:46px;height:36px;top:-15px;left:-15px}
-.badge-top .bf-mini{width:31px;height:25px;bottom:-10px;right:-10px}
-.badge-bottom .bf-main{width:46px;height:36px;top:-15px;right:-13px;transform:scaleX(-1)}
-.badge-bottom .bf-mini{width:31px;height:25px;bottom:-10px;left:-11px;transform:scaleX(-1)}
-.badge-flora .bf-b{transform-box:fill-box;transform-origin:center;animation:bloom 4.8s ease-in-out infinite}
-.badge-flora .bf-d2{animation-delay:-1.6s}
-.badge-flora .bf-d3{animation-delay:-3.2s}
-html[data-theme=dark] .badge{background:linear-gradient(135deg,#2b1f30f2,#1f1625f2);border-color:#784a62;color:#f3e6ee;box-shadow:0 14px 34px #00000080,inset 0 0 0 1px #f4b8ce24}
-html[data-theme=dark] .badge::before{border-color:#e29cb844}
-html[data-theme=dark] .badge:hover{box-shadow:0 18px 42px #00000099,0 0 22px #c9638832,inset 0 0 0 1px #f4b8ce38}
-html[data-theme=dark] .badge-flora{color:#b38496;filter:drop-shadow(0 2px 5px #00000066)}
-@media(max-width:580px){.badge{padding:9px 18px}.badge-top{right:4%;top:32px}.badge-bottom{right:4%;bottom:36px}.badge-top .bf-main,.badge-bottom .bf-main{width:40px;height:31px;top:-13px}.badge-top .bf-mini,.badge-bottom .bf-mini{width:27px;height:22px;bottom:-9px}}
-@media(prefers-reduced-motion:reduce){.badge-flora .bf-b{animation:none!important}}
+/* ===== Légende éditoriale intégrée dans la photo (sans cadre) ===== */
+.portrait-caption{position:absolute;inset:auto 6px 6px 6px;z-index:3;padding:46px 16px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:0 0 14px 14px;background:linear-gradient(to top,rgba(32,16,28,.66) 0%,rgba(32,16,28,.3) 48%,rgba(32,16,28,0) 100%);pointer-events:none}
+.pc-title{display:block;font:italic 600 24px/1.08 var(--serif);letter-spacing:.01em;color:#fff7fa;text-shadow:0 2px 14px rgba(24,10,20,.58)}
+.pc-rule{display:block;width:42px;height:1px;margin:6px auto 7px;background:linear-gradient(90deg,transparent,#f6b4cc,transparent);opacity:.92}
+.pc-sub{display:block;font:600 9.5px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:rgba(255,244,249,.94);text-shadow:0 1px 10px rgba(24,10,20,.65)}
+.pc-sub::first-letter{color:#f7a9c6;text-shadow:0 0 8px rgba(244,143,177,.9)}
+@media(max-width:780px){.portrait-caption{padding:38px 12px 13px}.pc-title{font-size:21px}.pc-sub{font-size:8.5px;letter-spacing:.12em}}
+@media(max-width:580px){.portrait-caption{padding:40px 14px 14px}.pc-title{font-size:22px}.pc-sub{font-size:9px;letter-spacing:.13em}}
 
 /* ===== Fenêtre de partage : aperçu du profil (Skeleton + Morph) et bouton Upload ===== */
 .share-box{max-height:calc(100dvh - 36px);overflow-y:auto}
