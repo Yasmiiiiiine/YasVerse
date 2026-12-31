@@ -209,6 +209,7 @@
   var origAttr = [], origTitle = document.title;
 
   function applyLang(lang) {
+    if (window.yvRepel) window.yvRepel.unwrap();
     if (!textNodes) collectText();
     textNodes.forEach(function (n) {
       if (!origText.has(n)) origText.set(n, n.nodeValue);
@@ -231,6 +232,7 @@
     });
     document.title = lang === 'en' ? (EN[norm(origTitle)] || origTitle) : origTitle;
     root.lang = lang;
+    if (window.yvRepel) window.yvRepel.build();
   }
 
   /* ---------- Thème ---------- */
@@ -281,6 +283,7 @@
 
   applyTheme(theme, false);
   if (lang === 'en') applyLang('en');
+  else { collectText(); if (window.yvRepel) window.yvRepel.build(); }
   refreshTools();
 })();
 

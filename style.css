@@ -409,6 +409,14 @@ html[data-theme=dark] .actions .plain:hover .btn-ico{background:rgba(240,160,189
 @media(max-width:580px){.actions{gap:10px}.actions .btn,.actions .plain{height:44px;padding:5px 5px 5px 17px;gap:10px;font-size:11.5px}.actions .btn-ico{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.actions .btn,.actions .plain,.actions .btn::after,.actions .btn-ico,.actions .btn-ico svg{transition:none!important}}
 
+/* ===== Effet Repel sur les grands titres (h1, h2) ===== */
+.repel-w{display:inline-block;white-space:nowrap}
+.repel-ch{display:inline-block;will-change:transform}
+h1.repel-on em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;padding-right:0}
+h1.repel-on em .repel-ch{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.18em .06em .12em;margin:-.18em -.06em -.12em}
+h1.repel-on em .repel-w:last-child .repel-ch:last-child{padding-right:.14em;margin-right:-.04em}
+@media(prefers-reduced-motion:reduce){.repel-ch{transform:none!important}}
+
 /* ===== Fenêtre de partage : aperçu du profil (Skeleton + Morph) et bouton Upload ===== */
 .share-box{max-height:calc(100dvh - 36px);overflow-y:auto}
 .share-prof{display:grid;margin:0 0 14px;padding:10px 12px;text-align:left;background:var(--pale);border:1px solid #f1d6e0;border-radius:14px}
