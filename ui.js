@@ -266,11 +266,9 @@
     }
     if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#232030' : '#eef0fa');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#15101a' : '#fff8fa');
     var hero = document.querySelector('.hero-shader');
     if (hero && hero.yvSetPalette) hero.yvSetPalette(t === 'dark' ? 'night' : 'light');
-    var contact = document.querySelector('.contact-shader');
-    if (contact && contact.yvSetPalette) contact.yvSetPalette(t === 'dark' ? 'dark' : 'contact');
     refreshTools();
   }
 

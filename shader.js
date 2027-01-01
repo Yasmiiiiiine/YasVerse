@@ -1,4 +1,4 @@
-/* YasVerse — shader WebGL animé (palette pastel romantique : Lavande nuage, Crème vanille, Rose poudré, Bleu bébé & Beurre) */
+/* YasVerse — shader WebGL animé (fond du héro en clair, fond du contact en sombre, palette rose) */
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,21 +26,20 @@
       ' float f2=fbm(q*1.1+3.7);',
       ' float f3=fbm(q*.95+7.1);',
       ' vec3 col=' + base + ';',
-      ' col=mix(col,' + c2 + ',smoothstep(.32,.66,f2)*.60);',
-      ' col=mix(col,' + c1 + ',smoothstep(.40,.70,f1)*.42);',
-      ' col=mix(col,' + c3 + ',smoothstep(.44,.75,f3)*.34);',
+      ' col=mix(col,' + c2 + ',smoothstep(.32,.66,f2)*.64);',
+      ' col=mix(col,' + c1 + ',smoothstep(.40,.70,f1)*.48);',
+      ' col=mix(col,' + c3 + ',smoothstep(.44,.75,f3)*.44);',
       ' float fold=1.-abs(f1*2.-1.);',
-      ' col=mix(col,' + c1 + ',pow(fold,3.2)*.18);',
+      ' col=mix(col,' + c1 + ',pow(fold,3.2)*.24);',
       ' gl_FragColor=vec4(col,1.);',
       '}'
     ].join('\n');
   }
 
   var PALETTES = {
-    light: frag('vec3(.933,.941,.980)', 'vec3(.988,.890,.922)', 'vec3(1.000,.976,.941)', 'vec3(.824,.878,.973)'),
-    contact: frag('vec3(.910,.918,.973)', 'vec3(.984,.871,.914)', 'vec3(.996,.965,.910)', 'vec3(.808,.851,.953)'),
-    dark: frag('vec3(.161,.141,.224)', 'vec3(.616,.361,.482)', 'vec3(.267,.239,.388)', 'vec3(.337,.420,.588)'),
-    night: frag('vec3(.137,.125,.188)', 'vec3(.616,.361,.482)', 'vec3(.267,.239,.388)', 'vec3(.337,.420,.588)')
+    light: frag('vec3(.992,.970,.978)', 'vec3(.820,.420,.568)', 'vec3(.956,.745,.828)', 'vec3(.850,.735,.920)'),
+    dark: frag('vec3(.180,.130,.175)', 'vec3(.915,.580,.710)', 'vec3(.460,.250,.380)', 'vec3(.800,.480,.630)'),
+    night: frag('vec3(.075,.055,.098)', 'vec3(.82,.35,.53)', 'vec3(.40,.18,.33)', 'vec3(.46,.30,.68)')
   };
 
   function init(canvas) {
