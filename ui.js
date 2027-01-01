@@ -266,7 +266,7 @@
     }
     if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#241d1e' : '#fbf6f5');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#1c0b14' : '#fff8f6');
     var hero = document.querySelector('.hero-shader');
     if (hero && hero.yvSetPalette) hero.yvSetPalette(t === 'dark' ? 'night' : 'light');
     refreshTools();
