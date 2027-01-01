@@ -223,22 +223,16 @@ html[data-theme=dark] .profil-branch{filter:drop-shadow(0 4px 6px #00000066)}
 html[data-theme=dark] .project-campus .campus-video-wrap video{background:#100b0f}
 html[data-theme=dark] .btn.light{background:#f8e4eb;color:#1f181c}
 
-/* ===== Logo YasVerse (remplace le « Y » rond) ===== */
-.ymark{position:relative;display:inline-block;width:48px;height:48px;flex:none;border-radius:50%;box-shadow:0 3px 12px #af3f6a33,0 0 0 1px #af3f6a;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+/* ===== Logo YasVerse (crest orbital Y) ===== */
+.ymark{position:relative;display:inline-block;width:44px;height:44px;flex:none;border-radius:26%;box-shadow:0 6px 16px #af3f6a38;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
 .ymark .ym-svg{display:block;width:100%;height:100%;overflow:visible}
-.brand:hover .ymark{transform:rotate(-6deg) scale(1.07)}
-footer .ymark{width:40px;height:40px}
-.ym-b{transform-box:fill-box;transform-origin:center;animation:ymSpin 14s linear infinite}
-.ym-b.b2{animation-duration:10s;animation-direction:reverse}
-.ym-b.b3{animation-duration:8s}
-.ym-p{position:absolute;left:62%;top:14%;width:6px;height:6px;border-radius:150% 0 150% 0;background:radial-gradient(circle at 30% 30%,#fff 0,#f0ccd9 55%,#af3f6a);opacity:0;pointer-events:none;animation:ymFall var(--d,6s) linear infinite;animation-delay:var(--delay,0s);margin-left:var(--x,0)}
-@keyframes ymSpin{to{transform:rotate(360deg)}}
-@keyframes ymFall{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translate(var(--dx,8px),40px) rotate(220deg);opacity:0}}
-html[data-theme=dark] .ymark{box-shadow:0 3px 14px #00000066,0 0 0 1px #5a3a4c}
-html[data-theme=dark] .ym-s0{stop-color:#5a3a4c}
-html[data-theme=dark] .ym-s1{stop-color:#2a1d27}
-@media(max-width:780px){.ymark{width:42px;height:42px}}
-@media(prefers-reduced-motion:reduce){.ym-b,.ym-p{animation:none}.ym-p{display:none}}
+.brand:hover .ymark{transform:rotate(-5deg) scale(1.07);box-shadow:0 10px 22px #af3f6a4d}
+footer .ymark{width:38px;height:38px}
+.ym-star{transform-box:fill-box;transform-origin:center;animation:ymTwinkle 3.8s ease-in-out infinite}
+@keyframes ymTwinkle{0%,100%{transform:scale(.9);opacity:.88}50%{transform:scale(1.08);opacity:1}}
+html[data-theme=dark] .ymark{box-shadow:0 6px 18px #00000077,0 0 16px #af3f6a33}
+@media(max-width:780px){.ymark{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.ym-star{animation:none}}
 
 /* ===== Mouvements inspirés : entrées en cascade, portrait qui monte, ligne qui s'étire, tiroir mobile ===== */
 @keyframes mvUp{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
