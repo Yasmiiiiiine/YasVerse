@@ -1,4 +1,4 @@
-/* YasVerse — shader WebGL animé (palette #FFFFFF, #E0B6C1, #E3E4F4, #454656) */
+/* YasVerse — shader WebGL animé (palette Modern Feminine : #F8F5F0, #E7C7BC, #B76E70, #33303A) */
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,9 +37,9 @@
   }
 
   var PALETTES = {
-    light: frag('vec3(.965,.910,.928)', 'vec3(.878,.714,.757)', 'vec3(.928,.808,.842)', 'vec3(.890,.894,.957)'),
-    dark: frag('vec3(.271,.275,.337)', 'vec3(.878,.714,.757)', 'vec3(.535,.380,.435)', 'vec3(.890,.894,.957)'),
-    night: frag('vec3(.135,.124,.160)', 'vec3(.878,.714,.757)', 'vec3(.430,.295,.355)', 'vec3(.550,.560,.690)')
+    light: frag('vec3(.973,.961,.941)', 'vec3(.718,.431,.439)', 'vec3(.906,.780,.737)', 'vec3(.845,.660,.630)'),
+    dark: frag('vec3(.200,.188,.227)', 'vec3(.718,.431,.439)', 'vec3(.395,.258,.275)', 'vec3(.906,.780,.737)'),
+    night: frag('vec3(.118,.108,.134)', 'vec3(.718,.431,.439)', 'vec3(.280,.210,.240)', 'vec3(.906,.780,.737)')
   };
 
   function init(canvas) {
