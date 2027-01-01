@@ -1,4 +1,4 @@
-/* YasVerse — shader WebGL animé (fond du héro en clair, fond du contact en sombre, palette rose) */
+/* YasVerse — shader WebGL animé (palette #FFFFFF, #E0B6C1, #E3E4F4, #454656) */
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,9 +37,9 @@
   }
 
   var PALETTES = {
-    light: frag('vec3(.992,.970,.978)', 'vec3(.820,.420,.568)', 'vec3(.956,.745,.828)', 'vec3(.850,.735,.920)'),
-    dark: frag('vec3(.180,.130,.175)', 'vec3(.915,.580,.710)', 'vec3(.460,.250,.380)', 'vec3(.800,.480,.630)'),
-    night: frag('vec3(.075,.055,.098)', 'vec3(.82,.35,.53)', 'vec3(.40,.18,.33)', 'vec3(.46,.30,.68)')
+    light: frag('vec3(.965,.910,.928)', 'vec3(.878,.714,.757)', 'vec3(.928,.808,.842)', 'vec3(.890,.894,.957)'),
+    dark: frag('vec3(.271,.275,.337)', 'vec3(.878,.714,.757)', 'vec3(.535,.380,.435)', 'vec3(.890,.894,.957)'),
+    night: frag('vec3(.135,.124,.160)', 'vec3(.878,.714,.757)', 'vec3(.430,.295,.355)', 'vec3(.550,.560,.690)')
   };
 
   function init(canvas) {
